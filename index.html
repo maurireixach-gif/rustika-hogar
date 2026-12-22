@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1c1a17">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Fraunces:ital,wght@1,600;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --naranja:#e8681c; --naranja2:#ff8a3d; --naranja-osc:#b94d0f; --naranja-suave:#fdeee3;
@@ -314,11 +314,106 @@ footer a{color:#fff}
   .mesa{flex-basis:240px}
 }
 @media (min-width:1040px){.grilla{grid-template-columns:repeat(4,1fr)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#nieve{display:none}}
+/* ===== capa premium ===== */
+#progreso{position:fixed;top:0;left:0;right:0;height:3px;z-index:100;background:linear-gradient(90deg,var(--naranja),var(--oro),var(--naranja2));transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.kicker:before{content:"";width:18px;height:2px;border-radius:2px;background:currentColor}
+.serif{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;letter-spacing:-.01em}
+.btn-nar{position:relative;overflow:hidden;isolation:isolate}
+.btn-nar:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:destello 3.6s ease-in-out infinite;z-index:-1}
+@keyframes destello{0%,55%{left:-60%}85%,100%{left:130%}}
+/* hero: palabras que entran + brillo dorado */
+.hero h1 em{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:700;letter-spacing:-.01em}
+.hero h1 .w{display:inline-block;animation:palabra .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*65ms + .15s)}
+.hero h1 em .w{background:linear-gradient(100deg,#ff8a3d 0%,#ffd27a 30%,#ff8a3d 55%,#ffb070 80%,#ff8a3d 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em;animation:palabra .8s cubic-bezier(.2,.8,.2,1) both,oro 5s linear infinite;animation-delay:calc(var(--i)*65ms + .15s),0s}
+@keyframes palabra{from{opacity:0;transform:translateY(.55em) rotate(3deg);filter:blur(6px)}}
+@keyframes oro{to{background-position:-220% 0}}
+.entra{animation:subir .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes subir{from{opacity:0;transform:translateY(22px)}}
+.hero-foto{border:0;padding:3px;background:conic-gradient(from var(--ang,0deg),#e8681c,#ffd27a,#3a2f27 30%,#3a2f27 55%,#e8681c 75%,#ffd27a 90%,#e8681c);animation:gira 7s linear infinite}
+.hero-foto.entra{animation:subir .9s cubic-bezier(.2,.8,.2,1) both,gira 7s linear infinite;animation-delay:var(--d,0s),0s}
+.hero-foto .pista{border-radius:19px}
+.hero-foto .pista>div{overflow:hidden}
+.hero-foto .pista img{animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.1) translate(-2%,-1%)}}
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes gira{to{--ang:360deg}}
+/* aparecer al bajar */
+.rev{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rev.vis{opacity:1;transform:none}
+.grilla.entra-cards .card{animation:subir .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+/* producto volando al carrito */
+.volador{position:fixed;z-index:99;object-fit:cover;pointer-events:none;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.35);transform-origin:center}
+/* camión: del taller a tu casa */
+.viaje{background:linear-gradient(180deg,var(--papel),var(--crema));padding-top:40px}
+.escena{position:relative;height:250px;border-radius:24px;overflow:hidden;margin-top:18px;box-shadow:0 22px 50px rgba(185,77,15,.25);background:linear-gradient(180deg,#ff9a55 0%,#ffc58f 38%,#ffe2c2 62%,#fdeee3 100%);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.escena .sol{position:absolute;top:26px;right:44px;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle,#fff6dc 0 35%,#ffd27a 60%,rgba(255,210,122,0) 72%);box-shadow:0 0 60px 20px rgba(255,214,140,.55);animation:latir 4s ease-in-out infinite}
+@keyframes latir{50%{transform:scale(1.08)}}
+.escena .nube{position:absolute;height:16px;border-radius:99px;background:rgba(255,255,255,.75);animation:nube linear infinite}
+.escena .nube:before{content:"";position:absolute;width:55%;height:22px;left:18%;top:-10px;border-radius:99px;background:inherit}
+@keyframes nube{from{transform:translateX(110vw)}to{transform:translateX(-200px)}}
+.capa{position:absolute;left:0;width:4000px;background-repeat:repeat-x;animation:capa linear infinite;will-change:transform}
+@keyframes capa{to{transform:translateX(-800px)}}
+.carteles{position:absolute;left:0;bottom:46px;display:flex;animation:carteles linear infinite;will-change:transform}
+.carteles span{flex:none;padding-right:170px;display:flex;flex-direction:column;align-items:center}
+.carteles b{background:#24583a;color:#fff;font-size:11px;font-weight:800;border:2px solid #fff;border-radius:6px;padding:3px 8px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.carteles i{width:3px;height:22px;background:#6f675d}
+@keyframes carteles{to{transform:translateX(-50%)}}
+.ruta-asfalto{position:absolute;left:0;right:0;bottom:0;height:50px;background:linear-gradient(180deg,#4a423b 0 4px,#36302b 4px)}
+.ruta-asfalto:after{content:"";position:absolute;left:0;right:0;top:23px;height:4px;background:repeating-linear-gradient(90deg,#ffd27a 0 34px,transparent 34px 64px);animation:lineas .5s linear infinite}
+@keyframes lineas{to{background-position:-64px 0}}
+.camion{position:absolute;left:7%;bottom:14px;width:min(66%,280px);transform:translateX(-160%)}
+.escena.vis .camion{animation:llega 1.8s cubic-bezier(.2,.85,.25,1) forwards}
+.escena.vis .camion.sale{animation:sale .9s cubic-bezier(.6,0,.9,.4) forwards}
+@keyframes llega{from{transform:translateX(-160%)}to{transform:none}}
+@keyframes sale{from{transform:none}to{transform:translateX(220%)}}
+.camion svg{width:100%;height:auto;display:block;overflow:visible}
+.camion .cuerpo-c{animation:rebote .45s ease-in-out infinite alternate;transform-box:fill-box}
+@keyframes rebote{to{transform:translateY(-1.6px)}}
+.camion .rueda{transform-box:fill-box;transform-origin:center;animation:rodar .55s linear infinite}
+@keyframes rodar{to{transform:rotate(360deg)}}
+.camion .foco{animation:brilla 1.4s ease-in-out infinite}
+.camion .lu{animation:brilla 1.2s ease-in-out infinite}
+.humo{position:absolute;width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.8);left:-4px;bottom:20px;animation:humo 1.4s ease-out infinite;opacity:0}
+.humo:nth-child(2){animation-delay:.45s}.humo:nth-child(3){animation-delay:.9s}
+@keyframes humo{0%{opacity:.8;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(-46px,-22px) scale(2.2)}}
+.escena:not(.vis) *,.escena:not(.vis) *:before,.escena:not(.vis) *:after{animation-play-state:paused}
+.tocame{position:absolute;top:12px;left:12px;background:rgba(28,26,23,.75);color:#fff;font-size:11.5px;font-weight:700;border-radius:99px;padding:5px 10px;backdrop-filter:blur(4px)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stat{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-family:Archivo;font-weight:900;font-size:30px;line-height:1;color:var(--naranja);font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:11.5px;color:var(--gris);font-weight:600;margin-top:5px;line-height:1.25}
+.tl{position:relative;list-style:none;margin-top:22px;padding-left:4px;display:grid;gap:14px}
+.tl:before,.tl:after{content:"";position:absolute;left:25px;top:26px;bottom:26px;width:3px;border-radius:3px;background:var(--linea)}
+.tl:after{background:linear-gradient(180deg,var(--naranja),var(--oro));transform:scaleY(0);transform-origin:top;transition:transform 1.8s cubic-bezier(.4,0,.2,1) .2s}
+.tl.vis:after{transform:none}
+.tl li{position:relative;display:flex;gap:14px;align-items:flex-start}
+.tl .bola-t{position:relative;z-index:1;flex:none;width:46px;height:46px;border-radius:14px;background:#fff;border:2px solid var(--naranja);display:grid;place-items:center;font-size:21px;box-shadow:0 8px 18px rgba(232,104,28,.2)}
+.tl b{display:block;font-family:Archivo;font-size:17px;margin:3px 0 2px}
+.tl p{font-size:14px;color:var(--gris)}
+/* galería en movimiento */
+.galeria{background:var(--carbon);color:#fff;overflow:hidden}
+.galeria .sec-sub{color:#cfc5b8}
+.cinta-fotos{display:flex;width:max-content;animation:carteles 50s linear infinite;margin-bottom:12px}
+.cinta-fotos.rev2{animation-direction:reverse;animation-duration:58s}
+.cinta-fotos:hover{animation-play-state:paused}
+.cinta-fotos button{flex:none;width:150px;height:150px;margin-right:12px;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.cinta-fotos img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.cinta-fotos button:hover img{transform:scale(1.08)}
+.cinta-fotos button span{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 7px;background:linear-gradient(transparent,rgba(0,0,0,.75));font-size:11.5px;font-weight:700;text-align:left}
+/* barra de envío con camioncito */
+.ruta-envio{position:relative;padding:4px 30px 4px 0}
+.ruta-envio .barra{height:12px}
+.cami{position:absolute;top:-9px;width:34px;margin-left:-17px;transition:left .9s cubic-bezier(.2,.9,.3,1.2);animation:rebote .3s ease-in-out infinite alternate}
+.casa-e{position:absolute;right:0;top:-8px;font-size:22px;line-height:1}
+.wa-flota:before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:onda 2.2s ease-out infinite}
+@keyframes onda{to{transform:scale(1.6);opacity:0}}
+@media (min-width:760px){.escena{height:300px}.tl{grid-template-columns:repeat(4,1fr);padding-left:0}.tl:before,.tl:after{left:23px;right:23px;top:22px;bottom:auto;width:auto;height:3px}.tl:after{transform:scaleX(0);transform-origin:left}.tl li{flex-direction:column}.stats{max-width:560px}.cinta-fotos button{width:210px;height:210px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#nieve{display:none}.camion{transform:none}.hero-foto{background:var(--naranja)}}
 </style>
 </head>
 <body>
 <canvas id="confeti" aria-hidden="true"></canvas>
+<div id="progreso" aria-hidden="true"></div>
 
 <div class="franja" aria-hidden="true"><div class="cinta" id="cinta"></div></div>
 
@@ -336,21 +431,21 @@ footer a{color:#fff}
   <div class="luces" id="luces" aria-hidden="true"></div>
   <div class="wrap">
     <div>
-      <span class="etiqueta">🎄 Navidad en casa · Precios de diciembre</span>
+      <span class="etiqueta entra" style="--d:.05s">🎄 Navidad en casa · Precios de diciembre</span>
       <h1>Recibí las fiestas con <em>muebles que duran</em> toda la vida</h1>
-      <p class="sub">Hierro y madera. Mesas, sillas, racks y más para que la casa esté lista para recibir a la familia.</p>
-      <div class="oferta-box">
+      <p class="sub entra" style="--d:.9s">Hierro y madera. Mesas, sillas, racks y más para que la casa esté lista para recibir a la familia.</p>
+      <div class="oferta-box entra" style="--d:1.05s">
         <div><b>Envío gratis</b><span>Montevideo y zona metro</span></div>
         <div><b>50% off envío</b><span>Al interior del país</span></div>
         <p>🎁 Llevando <b>2 productos o más</b>. Podés combinar cualquiera de la tienda.</p>
       </div>
-      <div class="acciones">
+      <div class="acciones entra" style="--d:1.2s">
         <a class="btn btn-nar" href="#tienda">Ver la tienda →</a>
         <a class="btn btn-borde" href="#armar" style="color:#fff">🎄 Armá tu mesa de las fiestas</a>
       </div>
-      <div class="sellos"><span>💳 Hasta 12 cuotas</span><span>🚚 Envíos a todo Uruguay</span><span>📐 También a medida</span></div>
+      <div class="sellos entra" style="--d:1.35s"><span>💳 Hasta 12 cuotas</span><span>🚚 Envíos a todo Uruguay</span><span>📐 También a medida</span></div>
     </div>
-    <div class="hero-foto" id="hero-foto"></div>
+    <div class="hero-foto entra" id="hero-foto" style="--d:.3s"></div>
   </div>
 </section>
 
@@ -363,6 +458,38 @@ footer a{color:#fff}
     <div class="sello"><i>💬</i><div><b>Atención directa</b><span>Por WhatsApp</span></div></div>
   </div></div>
 </div>
+
+
+<section class="viaje" id="viaje">
+  <div class="wrap">
+    <div class="kicker">🚚 Del taller a tu casa</div>
+    <h2 class="sec-tit">Lo llevamos a <span class="serif" style="color:var(--naranja)">todo Uruguay</span></h2>
+    <p class="sec-sub">Llevando 2 productos, el envío es gratis en Montevideo y zona metro, y 50% off al interior.</p>
+    <div class="escena" id="escena" role="img" aria-label="Camión de Rustika Hogar recorriendo Uruguay">
+      <div class="sol"></div>
+      <div class="nube" style="top:34px;width:70px;animation-duration:38s"></div>
+      <div class="nube" style="top:70px;width:48px;animation-duration:52s;animation-delay:-20s"></div>
+      <div class="capa" id="capa1" style="bottom:46px;height:90px;animation-duration:70s"></div>
+      <div class="capa" id="capa2" style="bottom:46px;height:70px;animation-duration:34s"></div>
+      <div class="capa" id="capa3" style="bottom:46px;height:80px;animation-duration:14s"></div>
+      <div class="carteles" id="carteles"></div>
+      <div class="ruta-asfalto"></div>
+      <div class="camion" id="camion"><span class="humo"></span><span class="humo"></span><span class="humo"></span></div>
+      <span class="tocame">👆 Tocá el camión</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-cuenta="12">0</b><span>cuotas con Mercado Pago</span></div>
+      <div class="stat"><b data-cuenta="19">0</b><span>departamentos a los que llegamos</span></div>
+      <div class="stat"><b data-cuenta="2">0</b><span>muebles y el envío va por nosotros</span></div>
+    </div>
+    <ol class="tl" id="tl">
+      <li><span class="bola-t">🛒</span><div><b>Elegís tus muebles</b><p>En la web, con el color y la medida que quieras.</p></div></li>
+      <li><span class="bola-t">💬</span><div><b>Lo confirmamos por WhatsApp</b><p>Te pasamos disponibilidad y día de entrega antes de que pagues.</p></div></li>
+      <li><span class="bola-t">🔨</span><div><b>Lo preparamos</b><p>Hierro y madera revisados pieza por pieza. Pagás hasta en 12 cuotas.</p></div></li>
+      <li><span class="bola-t">🏠</span><div><b>Llega a tu casa</b><p>Coordinamos el envío con vos, a cualquier punto del país.</p></div></li>
+    </ol>
+  </div>
+</section>
 
 <section style="padding-bottom:10px">
   <div class="wrap">
@@ -433,17 +560,20 @@ footer a{color:#fff}
   </div>
 </section>
 
+<section class="galeria">
+  <div class="wrap">
+    <div class="kicker">📸 Inspiración</div>
+    <h2 class="sec-tit">Así quedan <span class="serif" style="color:var(--naranja2)">en casa</span></h2>
+    <p class="sec-sub">Tocá cualquier foto para ver el mueble.</p>
+  </div>
+  <div class="cinta-fotos" id="gal1"></div>
+  <div class="cinta-fotos rev2" id="gal2"></div>
+</section>
+
 <section style="background:var(--papel);border-top:1px solid var(--linea)">
   <div class="wrap" style="max-width:720px">
-    <div class="kicker">🧾 Así de simple</div>
-    <h2 class="sec-tit">Cómo comprar</h2>
-    <ol class="pasos" style="margin:18px 0 10px">
-      <li>Agregá los muebles al carrito y elegí color y medida.</li>
-      <li>Tocá "Enviar pedido": se abre WhatsApp con todo y el total.</li>
-      <li>Te confirmamos disponibilidad y día de entrega.</li>
-      <li>Pagás hasta en 12 cuotas con Mercado Pago y coordinamos el envío.</li>
-    </ol>
-    <h2 class="sec-tit" style="margin-top:36px;margin-bottom:16px">Preguntas frecuentes</h2>
+    <div class="kicker">❓ Dudas</div>
+    <h2 class="sec-tit" style="margin-bottom:16px">Preguntas frecuentes</h2>
     <details><summary>¿Llega antes de Navidad?</summary><p>Depende del producto y de tu localidad. Mandanos tu pedido hoy y te decimos el día exacto de entrega antes de que pagues.</p></details>
     <details><summary>¿Realizan envíos?</summary><p>Sí. Realizamos envíos a todo Uruguay. Escribinos con tu localidad para coordinar la entrega.</p></details>
     <details><summary>¿Cómo funciona el envío gratis?</summary><p>Llevando 2 productos o más, el envío es gratis en Montevideo y zona metropolitana, y tiene 50% de descuento al interior. Podés combinar cualquier producto de la tienda.</p></details>
@@ -540,10 +670,10 @@ function agregar(id,op,q){
 
 /* tarjetas */
 function chipDe(p){ if(p.combo) return '<span class="chip combo">Combo · 2 muebles</span>'; if(FIESTAS.has(p.id)) return '<span class="chip fiestas">🎄 Para las fiestas</span>'; if(esRegalo(p)) return '<span class="chip regalo">🎁 Regalo</span>'; return ''; }
-function tarjeta(p){
+function tarjeta(p,i){
   const en=carro.some(x=>x.id===p.id);
   const opc=OPC[p.id]?OPC[p.id].map(g=>g.n==='Color'?'Negro o blanco':g.v.length+' '+(g.n==='Medida'?'medidas':'largos')).join(' · '):'';
-  return `<article class="card">
+  return `<article class="card" style="--i:${(i||0)%8}">
     <div class="foto" data-ver="${p.id}">${chipDe(p)}<img src="${p.imgs[0][0]}" alt="${esc(p.imgs[0][1])}" loading="lazy" decoding="async">${p.imgs.length>1?`<span class="nfotos">📷 ${p.imgs.length}</span>`:''}</div>
     <div class="cuerpo">
       <h3 data-ver="${p.id}">${corto(p.n)}</h3>
@@ -638,7 +768,7 @@ function pintarFichaPie(){
   const extra=(OPC[fichaId]||[]).some(g=>g.extra&&fichaOp[g.n]===g.v[1]);
   $('#f-aviso').innerHTML=extra?'<div class="aviso">Esta medida tiene otro precio: te lo confirmamos por WhatsApp.</div>':'';
   $('#ficha-pie').innerHTML=`<button class="btn btn-nar btn-bloque" id="f-add">Agregar al carrito · ${plata(p.p*fichaQ)}${extra?' *':''}</button>`;
-  $('#f-add').onclick=()=>{agregar(fichaId,{...fichaOp},fichaQ); cerrarHojas();};
+  $('#f-add').onclick=()=>{const pi=$('#f-pista'), sl=pi&&pi.children[Math.round(pi.scrollLeft/pi.clientWidth)]; volar(sl&&sl.querySelector('img')); agregar(fichaId,{...fichaOp},fichaQ); cerrarHojas();};
 }
 $('#ficha').addEventListener('click',e=>{
   const o=e.target.closest('.opcion'); if(o){fichaOp[o.dataset.g]=o.dataset.v; $$('#ficha .opcion').forEach(b=>{if(b.dataset.g===o.dataset.g) b.classList.toggle('on',b===o)}); pintarFichaPie();}
@@ -647,6 +777,8 @@ $('#ficha').addEventListener('click',e=>{
 });
 
 /* carrito */
+let anchoPrevio=0;
+const CAMI='<svg viewBox="0 0 40 24" width="34" height="20"><rect x="1" y="3" width="23" height="14" rx="2" fill="#1c1a17"/><path d="M25 7h7l6 6v4H25z" fill="#e8681c"/><path d="M27 9h4.5l3.5 4h-8z" fill="#cfeaf5"/><circle cx="9" cy="19" r="3.4" fill="#1c1a17" stroke="#fff" stroke-width="1.4"/><circle cx="31" cy="19" r="3.4" fill="#1c1a17" stroke="#fff" stroke-width="1.4"/><text x="12.5" y="13" font-size="7" font-weight="900" fill="#e8681c" text-anchor="middle" font-family="Arial">R</text></svg>';
 function pintarCarro(){
   const sc=$('#carro-scroll'), pie=$('#carro-pie');
   if(!carro.length){
@@ -661,12 +793,13 @@ function pintarCarro(){
   sug=[...sug,...P.filter(esRegalo).map(p=>p.id).filter(id=>!enIds.has(id)&&!sug.includes(id))].slice(0,6);
   const vistaSc=sc.scrollTop;
   sc.innerHTML=`
-   <div class="meta-envio"><div class="t">${ok?(zona==='metro'?'🎉 ¡Tenés envío GRATIS!':'🎉 ¡Tenés 50% off en el envío!'):'🔥 Agregá 1 producto más y el envío '+(zona==='metro'?'es gratis':'tiene 50% off')}</div><div class="barra"><i style="width:${Math.min(n,2)*50}%"></i></div></div>
+   <div class="meta-envio"><div class="t">${ok?(zona==='metro'?'🎉 ¡Tenés envío GRATIS!':'🎉 ¡Tenés 50% off en el envío!'):'🔥 Agregá 1 producto más y el envío '+(zona==='metro'?'es gratis':'tiene 50% off')}</div><div class="ruta-envio"><div class="barra"><i id="barra-i" style="width:${anchoPrevio}%"></i></div><span class="cami" id="cami" style="left:calc((100% - 40px) * ${anchoPrevio/100} + 17px)">${CAMI}</span><span class="casa-e">🏠</span></div></div>
    <div class="items">${carro.map((x,i)=>{const p=porId[x.id];const ot=opTexto(x.op);return `<div class="item"><img src="${p.imgs[0][0]}" alt=""><div><b>${corto(p.n)}</b><div class="meta">${ot?ot+' · ':''}${plata(p.p)}${x.q>1?' c/u':''}${grande(x)?' · precio a confirmar':''}</div><div class="abajo"><div class="stepper"><button data-cq="${i}" data-d="-1" aria-label="Menos">−</button><output>${x.q}</output><button data-cq="${i}" data-d="1" aria-label="Más">+</button></div><span class="sub">${plata(p.p*x.q)}</span></div><button class="quitar" data-quitar="${i}">Quitar</button></div></div>`}).join('')}</div>
    <div class="zona"><div class="grupo"><b>¿A dónde lo enviamos?</b><div class="opciones"><button class="opcion ${zona==='metro'?'on':''}" data-zona="metro">🏙️ Montevideo y metro</button><button class="opcion ${zona==='interior'?'on':''}" data-zona="interior">🌾 Interior</button></div></div></div>
    ${sug.length?`<div class="sugeridos"><div class="t">${n<2?'Sumá uno y el envío va por nosotros 👇':'Completá tu compra 👇'}</div><div class="sug">${sug.map(id=>{const p=porId[id];return `<div class="s"><img src="${p.imgs[0][0]}" alt="" loading="lazy"><div><b>${corto(p.n)}</b>${plata(p.p)}${p.min?' c/u':''}<button data-add="${id}">+ Agregar</button></div></div>`}).join('')}</div></div>`:''}
    <div style="height:10px"></div>`;
   sc.scrollTop=vistaSc;
+  { const w=Math.min(n,2)*50, bi=$('#barra-i'), cm=$('#cami'); void bi.offsetWidth; bi.style.width=w+'%'; cm.style.left='calc((100% - 40px) * '+(w/100)+' + 17px)'; anchoPrevio=w; }
   const abiertos=$('#datos')&&$('#datos').classList.contains('on'), nom=$('#nom')?$('#nom').value:'', loc=$('#loc')?$('#loc').value:'';
   pie.innerHTML=`
    <div class="resumen">
@@ -711,7 +844,7 @@ $('#velo').onclick=cerrarHojas;
 addEventListener('keydown',e=>{if(e.key==='Escape') cerrarHojas();});
 $('#abrir-carro').onclick=()=>abrirHoja('#carro'); $('#bar-ver').onclick=()=>abrirHoja('#carro'); $('#bar-abrir').onclick=()=>abrirHoja('#carro');
 document.addEventListener('click',e=>{
-  const a=e.target.closest('[data-add]'); if(a){ e.preventDefault(); const id=a.dataset.add; if(tieneOpc(id)&&!a.closest('#carro')){ abrirFicha(id); return; } agregar(id); return; }
+  const a=e.target.closest('[data-add]'); if(a){ e.preventDefault(); const id=a.dataset.add; if(tieneOpc(id)&&!a.closest('#carro')){ abrirFicha(id); return; } const box=a.closest('.card,.combo,.s,.q-item'); volar(box&&box.querySelector('img')); agregar(id); return; }
   const v=e.target.closest('[data-ver]'); if(v){ abrirFicha(v.dataset.ver); return; }
   const c=e.target.closest('[data-cerrar]'); if(c){ cerrarHojas(); if(c.dataset.ir) $(c.dataset.ir).scrollIntoView({behavior:'smooth'}); }
 });
@@ -779,6 +912,74 @@ function confeti(){
   const ps=Array.from({length:130},()=>({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*15,vy:-Math.random()*15-5,s:4+Math.random()*6,c:col[Math.floor(Math.random()*5)],r:Math.random()*6}));
   let f=0;(function a(){cx.clearRect(0,0,cv.width,cv.height); ps.forEach(p=>{p.vy+=.42;p.x+=p.vx;p.y+=p.vy;p.r+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);cx.restore();}); if(++f<115) requestAnimationFrame(a); else cx.clearRect(0,0,cv.width,cv.height);})();
 }
+
+/* ===== capa premium ===== */
+function volar(img){
+  if(quieto||!img) return; const r=img.getBoundingClientRect(), d=$('#abrir-carro').getBoundingClientRect(); if(!r.width||r.bottom<0||r.top>innerHeight) return;
+  const c=document.createElement('img'); c.src=img.currentSrc||img.src; c.className='volador'; c.alt='';
+  Object.assign(c.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'}); document.body.appendChild(c);
+  const dx=d.left+d.width/2-(r.left+r.width/2), dy=d.top+d.height/2-(r.top+r.height/2);
+  c.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${dx*.45}px,${dy*.45-90}px) scale(.55) rotate(-8deg)`,opacity:1,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.06) rotate(10deg)`,opacity:.7}],{duration:800,easing:'cubic-bezier(.55,0,.5,1)'}).onfinish=()=>c.remove();
+}
+/* título del hero palabra por palabra */
+(function partir(el){let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{ if(c.nodeType===3){const f=document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(w=>{ if(!w) return; if(/^\s+$/.test(w)) f.appendChild(document.createTextNode(w)); else {const s=document.createElement('span'); s.className='w'; s.style.setProperty('--i',i++); s.textContent=w; f.appendChild(s);} }); c.replaceWith(f);} else walk(c);});}; walk(el);})($('.hero h1'));
+/* escena del camión */
+const svgURL=x=>'url("data:image/svg+xml,'+encodeURIComponent(x)+'")';
+$('#capa1').style.backgroundImage=svgURL('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="90"><path d="M0 90V52C50 30 90 26 140 44S230 70 290 40 370 34 400 52V90Z" fill="#f6c39a"/></svg>');
+$('#capa2').style.backgroundImage=svgURL('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="70"><path d="M0 70V40C40 26 80 30 120 42S210 58 260 34 350 28 400 40V70Z" fill="#e8995f"/></svg>');
+$('#capa3').style.backgroundImage=svgURL('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="80"><g fill="#24583a"><path d="M30 80 46 36 62 80Z"/><path d="M70 80 80 52 90 80Z" opacity=".85"/><path d="M250 80 268 30 286 80Z"/></g><rect x="167" y="58" width="6" height="22" fill="#5b3a22"/><circle cx="170" cy="50" r="17" fill="#2f6b45"/><circle cx="158" cy="56" r="11" fill="#2f6b45"/><circle cx="183" cy="56" r="11" fill="#2f6b45"/><rect x="318" y="54" width="44" height="26" fill="#fffdf9"/><path d="M312 56 340 36 368 56Z" fill="#e8681c"/><rect x="335" y="64" width="10" height="16" fill="#5b3a22"/><rect x="322" y="60" width="9" height="8" fill="#9fd3e6"/><rect x="349" y="60" width="9" height="8" fill="#9fd3e6"/></svg>');
+const CIUDADES=['Montevideo','Canelones','Maldonado','Punta del Este','Colonia','Rocha','San José','Florida','Durazno','Paysandú','Salto','Rivera','Tacuarembó','Minas'];
+const cart=CIUDADES.map(c=>`<span><b>📍 ${c}</b><i></i></span>`).join('');
+$('#carteles').innerHTML=cart+cart;
+$('#camion').insertAdjacentHTML('beforeend',`<svg viewBox="0 0 230 116" aria-hidden="true">
+ <ellipse cx="112" cy="110" rx="108" ry="5" fill="rgba(0,0,0,.22)"/>
+ <g class="cuerpo-c">
+  <path d="M60 2 72 -22 84 2Z" fill="#24583a"/><path d="M63 -6 72 -28 81 -6Z" fill="#2f6b45"/><rect x="70" y="0" width="4" height="4" fill="#5b3a22"/><circle cx="72" cy="-29" r="2.6" fill="#ffd27a"/>
+  <rect x="2" y="4" width="146" height="76" rx="8" fill="#211d1a"/>
+  <rect x="2" y="4" width="146" height="76" rx="8" fill="none" stroke="#e8681c" stroke-width="2"/>
+  <g class="lu"><circle cx="16" cy="9" r="2.3" fill="#ff8a3d"/><circle cx="56" cy="9" r="2.3" fill="#ffd27a"/><circle cx="96" cy="9" r="2.3" fill="#c0281f"/><circle cx="136" cy="9" r="2.3" fill="#7fd18b"/></g>
+  <g class="lu" style="animation-delay:.6s"><circle cx="36" cy="9" r="2.3" fill="#7fd18b"/><circle cx="76" cy="9" r="2.3" fill="#ff8a3d"/><circle cx="116" cy="9" r="2.3" fill="#ffd27a"/></g>
+  <rect x="14" y="24" width="28" height="28" rx="7" fill="#e8681c"/><text x="28" y="45" font-family="Archivo,Arial" font-weight="900" font-size="20" fill="#fff" text-anchor="middle">R</text>
+  <text x="50" y="38" font-family="Archivo,Arial" font-weight="900" font-size="15" fill="#fff">RUSTIKA</text>
+  <text x="50" y="53" font-family="Archivo,Arial" font-weight="900" font-size="15" fill="#e8681c">HOGAR</text>
+  <text x="14" y="70" font-family="Inter,Arial" font-weight="700" font-size="9" fill="#cfc5b8">Envíos a todo Uruguay</text>
+  <path d="M152 26h40c4 0 6 1 8 4l22 26c2 2 3 4 3 7v17h-73z" fill="#e8681c"/>
+  <path d="M160 33h30l18 22h-48z" fill="#cfeaf5"/><path d="M164 35h8l-6 18h-6z" fill="#fff" opacity=".5"/>
+  <rect x="152" y="58" width="73" height="3" fill="#b94d0f"/>
+  <rect x="160" y="64" width="14" height="3" rx="1.5" fill="#b94d0f"/>
+  <rect class="foco" x="219" y="64" width="7" height="8" rx="2" fill="#ffd27a"/>
+  <path d="M226 64 290 52v32l-64-12z" fill="rgba(255,226,150,.28)" class="foco"/>
+  <rect x="0" y="78" width="228" height="9" rx="3" fill="#1c1a17"/>
+ </g>
+ <g class="rueda"><circle cx="40" cy="92" r="16" fill="#1c1a17"/><circle cx="40" cy="92" r="8" fill="#cfc5b8"/><path d="M40 84v16M32 92h16M34.3 86.3l11.4 11.4M45.7 86.3 34.3 97.7" stroke="#6f675d" stroke-width="2"/></g>
+ <g class="rueda"><circle cx="186" cy="92" r="16" fill="#1c1a17"/><circle cx="186" cy="92" r="8" fill="#cfc5b8"/><path d="M186 84v16M178 92h16M180.3 86.3l11.4 11.4M191.7 86.3 180.3 97.7" stroke="#6f675d" stroke-width="2"/></g>
+</svg>`);
+function ajustarCarteles(){const t=$('#carteles'); t.style.animationDuration=(t.scrollWidth/2/57)+'s';}
+ajustarCarteles(); document.fonts&&document.fonts.ready.then(ajustarCarteles);
+$('#escena').addEventListener('click',()=>{
+  const c=$('#camion'); if(c.classList.contains('sale')) return; c.classList.add('sale');
+  toast('🚚 ¡Bip bip! Llegamos a los 19 departamentos');
+  c.addEventListener('animationend',function fin(e){ if(e.animationName!=='sale') return; c.removeEventListener('animationend',fin); c.classList.remove('sale'); });
+});
+/* galería en movimiento */
+const conFoto=P.filter(p=>p.imgs.length);
+const fila=(l)=>{const h=l.map(p=>`<button data-ver="${p.id}"><img src="${p.imgs[p.imgs.length>1?1:0][0]}" alt="${esc(p.imgs[0][1])}" loading="lazy"><span>${corto(p.n)}</span></button>`).join(''); return h+h;};
+$('#gal1').innerHTML=fila(conFoto.filter((_,i)=>i%2===0));
+$('#gal2').innerHTML=fila(conFoto.filter((_,i)=>i%2===1));
+/* aparecer al bajar, contadores y barra de progreso */
+if(!quieto&&'IntersectionObserver' in window){
+  const marcar=(sel,paso)=>$$(sel).forEach((el,i)=>{el.classList.add('rev'); if(paso) el.style.setProperty('--d',(i%6)*paso+'s');});
+  marcar('section .kicker'); marcar('section .sec-tit'); marcar('section .sec-sub'); marcar('.cat',.08); marcar('.sello',.07); marcar('details',.05); marcar('.stat',.12); marcar('.tl li',.18); marcar('.tarjeta-quiz'); marcar('.escena'); marcar('.total-armar');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; e.target.classList.add('vis'); io.unobserve(e.target);
+    const n=e.target.querySelector('[data-cuenta]'); if(n){const fin=+n.dataset.cuenta, t0=performance.now(); (function paso(t){const k=Math.min(1,(t-t0)/1400); n.textContent=Math.round(fin*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(paso);})(t0);}
+  }),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  $$('.rev,.tl').forEach(el=>io.observe(el));
+  const ioG=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ const g=$('#grilla'); g.classList.add('entra-cards'); setTimeout(()=>g.classList.remove('entra-cards'),1400); ioG.disconnect(); } },{threshold:.05});
+  ioG.observe($('#grilla'));
+  const ioE=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('vis',e.isIntersecting)),{threshold:.2}); ioE.observe($('#escena'));
+  let pend=false; const prog=$('#progreso');
+  addEventListener('scroll',()=>{ if(pend) return; pend=true; requestAnimationFrame(()=>{ const h=document.documentElement.scrollHeight-innerHeight; prog.style.transform='scaleX('+(h>0?scrollY/h:0)+')'; pend=false; }); },{passive:true});
+} else { $$('[data-cuenta]').forEach(n=>n.textContent=n.dataset.cuenta); $('#escena').classList.add('vis'); $('#tl').classList.add('vis'); }
 
 pintar();
 })();
