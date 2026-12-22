@@ -4,5 +4,5 @@ Sistema de gestión del taller (CRM): clientes, pedidos en tablero, cobros y sal
 
 - Se usa como app desde Claude: https://claude.ai/artifact/Q9ocgcXfDibnR3m2Mv3FHz
 - Los datos viven en la base del artifact en Claude, no en este repositorio (acá solo está el código).
-- `index.html` es toda la app. Para cambiarla: editar y volver a subirla al mismo artifact.
+- La app está en `app/` (index.html + catalogo.js + fotos). Para cambiarla: editar y volver a subirla al mismo artifact.
 - Rama aparte de `main` para que GitHub Pages no la publique.
