@@ -424,6 +424,13 @@ footer a{color:#fff}
 .frase .quien{padding:4px 16px 14px;font-size:13px;color:var(--gris);display:flex;justify-content:space-between;gap:8px;align-items:center}
 .frase .quien b{color:var(--carbon)}
 .frase .quien span{color:var(--naranja);font-weight:800;white-space:nowrap}
+.chatc{flex:0 0 66%;max-width:270px;scroll-snap-align:center;border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--linea);box-shadow:0 14px 30px rgba(28,26,23,.12);text-align:left;color:var(--carbon);display:flex;flex-direction:column;transition:transform .2s}
+.chatc:active{transform:scale(.97)}
+.chatc img{width:100%;aspect-ratio:9/15;object-fit:cover;object-position:top;background:#efe7dc}
+.chatc .pie-c{padding:10px 12px 12px;font-size:13px;color:var(--gris);display:flex;justify-content:space-between;gap:6px;align-items:center}
+.chatc .pie-c b{color:var(--carbon)}
+.chatc .pie-c span{color:var(--naranja);font-weight:800;white-space:nowrap}
+.v-num{font-size:12px;color:#cfc5b8;font-weight:700;margin-right:4px}
 .letra-chica{font-size:11.5px;color:var(--gris);margin-top:8px}
 .visor{position:fixed;inset:0;z-index:80;background:#0e0c0b;color:#fff;display:flex;flex-direction:column;opacity:0;pointer-events:none;transform:scale(.96);transition:opacity .25s,transform .25s;touch-action:none;user-select:none;-webkit-user-select:none}
 .visor.on{opacity:1;pointer-events:auto;transform:none}
@@ -510,8 +517,7 @@ footer a{color:#fff}
   <div class="wrap">
     <div class="kicker">💬 Clientes reales</div>
     <h2 class="sec-tit">Ellos ya lo tienen <span class="serif" style="color:var(--naranja)">en casa</span></h2>
-    <p class="sec-sub"><b data-cuenta="17" style="color:var(--naranja);font-weight:900">17</b> clientes nos mandaron la foto de cómo les quedó. Tocá una historia 👇</p>
-    <div class="historias" id="historias"></div>
+    <p class="sec-sub">Los mensajes que nos mandaron nuestros clientes con la foto de cómo les quedó. Tocá uno para verlo en grande 👇</p>
     <div class="fila-h frases" id="frases"></div>
     <p class="letra-chica">Mensajes reales de clientes de Rustika Hogar, publicados con su permiso. Tapamos fotos de perfil, apellidos y datos personales.</p>
   </div>
@@ -670,10 +676,10 @@ footer a{color:#fff}
   <div class="scroll" id="carro-scroll"></div>
   <div class="pie" id="carro-pie"></div>
 </div>
-<div class="visor" id="visor" role="dialog" aria-label="Historias de clientes">
-  <div class="v-barras" id="v-barras"></div>
+<div class="visor" id="visor" role="dialog" aria-label="Mensajes de clientes">
+<div style="height:env(safe-area-inset-top)"></div>
   <div class="v-cab"><span class="v-av" id="v-av"></span><div><b id="v-nom"></b><small id="v-det"></small></div><button class="v-x" id="v-x" aria-label="Cerrar">✕</button></div>
-  <div class="v-img"><img id="v-img" alt=""><span class="v-pausa">⏸ En pausa</span></div>
+  <div class="v-img"><img id="v-img" alt=""></div>
   <button class="v-zona izq" id="v-izq" aria-label="Anterior"></button><button class="v-zona der" id="v-der" aria-label="Siguiente"></button>
   <div class="v-pie" id="v-pie"></div>
 </div>
@@ -1031,9 +1037,8 @@ const fila=(l)=>{const h=l.map(p=>`<button data-ver="${p.id}"><img src="${p.imgs
 $('#gal1').innerHTML=fila(conFoto.filter((_,i)=>i%2===0));
 $('#gal2').innerHTML=fila(conFoto.filter((_,i)=>i%2===1));
 
-/* clientes: historias tipo Instagram */
+/* clientes: mensajes reales */
 const CLI=[
- {n:'Jorge',d:'Punta Gorda',f:['clientes/chat-18.webp','clientes/chat-10.webp'],q:'Me encantó todo! La verdad q se nota la dedicación.'},
  {n:'Meliza',d:'Barra desayunadora',f:['clientes/chat-6.webp'],m:'clientes/mini-6.webp',q:'Muy lindo trabajo. Volveré a comprar.',p:'p8'},
  {n:'Xime',d:'Cerro Largo · Juego de comedor',f:['clientes/chat-5.webp'],m:'clientes/mini-5.webp',q:'Me quedó espectacular en el espacio que tenía',p:'p1'},
  {n:'María',d:'Mesa con bancos para patio',f:['clientes/chat-9.webp'],m:'clientes/mini-9.webp',q:'Llegó perfecta!',p:'p16'},
@@ -1049,40 +1054,36 @@ const CLI=[
  {n:'Clienta',d:'Mesa redonda',f:['clientes/chat-16.webp'],m:'clientes/mini-16.webp',q:'Hola! Preciosa',p:'p0'},
  {n:'Cliente',d:'Combo living',f:['clientes/chat-19.webp'],m:'clientes/mini-19.webp',q:'La verdad muy lindo muchísimas gracias',p:'p28'},
  {n:'Gustavo',d:'Escritorio y barra',f:['clientes/chat-3.webp'],m:'clientes/mini-3.webp',q:'',p:'p3'},
- {n:'Amalia',d:'Combo living',f:['clientes/chat-4.webp'],m:'clientes/mini-4.webp',q:'',p:'p28'}
+ {n:'Amalia',d:'Combo living',f:['clientes/chat-4.webp'],m:'clientes/mini-4.webp',q:'',p:'p28'},
+ {n:'Jorge',d:'Punta Gorda',f:['clientes/chat-18.webp','clientes/chat-10.webp'],q:'Me encantó todo! La verdad q se nota la dedicación.'},
 ];
-let vistas={}; try{vistas=JSON.parse(localStorage.getItem('rh-vistas')||'{}')}catch(e){}
+const FOTOS=CLI.flatMap((c,i)=>c.f.map(src=>({i,src})));
 const avatar=c=>c.m?`<img src="${c.m}" alt="" loading="lazy">`:esc(c.n[0]);
-function pintarHistorias(){ $('#historias').innerHTML=CLI.map((c,i)=>`<button class="historia ${vistas[i]?'vista':''}" data-hist="${i}"><span class="aro"><span>${avatar(c)}</span></span><small>${esc(c.n==='Cliente'||c.n==='Clienta'?c.d:c.n)}</small></button>`).join(''); }
-pintarHistorias();
-$('#frases').innerHTML=CLI.filter(c=>c.q).map(c=>{const i=CLI.indexOf(c);return `<button class="frase" data-hist="${i}"><div class="ft ${c.m?'':'sinfoto'}">${c.m?`<img src="${c.m}" alt="" loading="lazy">`:esc(c.n[0])}<span class="chat-tag">Ver el chat</span></div><blockquote>${esc(c.q)}</blockquote><div class="quien"><div><b>${esc(c.n)}</b> · ${esc(c.d)}</div><span>Ver →</span></div></button>`}).join('');
+$('#frases').innerHTML=FOTOS.map((x,k)=>{const c=CLI[x.i];return `<button class="chatc" data-foto="${k}"><img src="${x.src}" alt="Mensaje de ${esc(c.n)} a Rustika Hogar" loading="lazy"><span class="pie-c"><span style="color:var(--gris);font-weight:500"><b>${esc(c.n)}</b> · ${esc(c.d)}</span><span>Ver →</span></span></button>`}).join('');
 (function(){ const fr=$('#frases'); let toc=false; fr.addEventListener('touchstart',()=>toc=true,{passive:true}); fr.addEventListener('mousedown',()=>toc=true);
-  setInterval(()=>{ if(toc||document.hidden||quieto) return; const r=fr.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return; const w=fr.firstElementChild.offsetWidth+12; fr.scrollTo({left:fr.scrollLeft+w>=fr.scrollWidth-fr.clientWidth-5?0:fr.scrollLeft+w,behavior:'smooth'}); },4200); })();
-let hc=0, hs=0, ht=0, hT0=0, hPausa=false, hRaf=0; const DUR=6500;
-function hSlides(){ return CLI[hc].f; }
+  setInterval(()=>{ if(toc||document.hidden||quieto) return; const r=fr.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return; const w=fr.firstElementChild.offsetWidth+12; fr.scrollTo({left:fr.scrollLeft+w>=fr.scrollWidth-fr.clientWidth-5?0:fr.scrollLeft+w,behavior:'smooth'}); },3800); })();
+let hk=0;
 function hMostrar(){
-  const c=CLI[hc]; vistas[hc]=1; try{localStorage.setItem('rh-vistas',JSON.stringify(vistas))}catch(e){}
-  $('#v-av').innerHTML=avatar(c); $('#v-nom').textContent=c.n; $('#v-det').textContent=c.d;
-  $('#v-barras').innerHTML=hSlides().map((_,k)=>`<i><b style="width:${k<hs?100:0}%"></b></i>`).join('');
-  const im=$('#v-img'); im.style.animation='none'; void im.offsetWidth; im.style.animation=''; im.src=hSlides()[hs]; im.alt='Chat de '+c.n+' con Rustika Hogar';
+  const x=FOTOS[hk], c=CLI[x.i];
+  $('#v-av').innerHTML=avatar(c); $('#v-nom').textContent=c.n; $('#v-det').innerHTML=`<span class="v-num">${hk+1} / ${FOTOS.length}</span>${esc(c.d)}`;
+  const im=$('#v-img'); im.style.animation='none'; void im.offsetWidth; im.style.animation=''; im.src=x.src; im.alt='Mensaje de '+c.n+' a Rustika Hogar';
   $('#v-pie').innerHTML=c.p?`<button class="btn btn-nar" id="v-quiero">🛒 Quiero uno así · ${plata(porId[c.p].p)}</button>`:`<button class="btn btn-nar" id="v-quiero">🛒 Ver la tienda</button>`;
   $('#v-quiero').onclick=()=>{ hCerrar(); if(c.p) abrirFicha(c.p); else $('#tienda').scrollIntoView({behavior:'smooth'}); };
-  const sig=CLI[(hc+1)%CLI.length]; (new Image()).src=sig.f[0];
-  ht=0; hT0=performance.now();
+  if(FOTOS[hk+1]) (new Image()).src=FOTOS[hk+1].src;
 }
-function hTick(t){ if(!$('#visor').classList.contains('on')) return; if(!hPausa){ ht+=t-hT0; } hT0=t; const b=$$('#v-barras b')[hs]; if(b) b.style.width=Math.min(100,ht/DUR*100)+'%'; if(ht>=DUR) hSig(); hRaf=requestAnimationFrame(hTick); }
-function hSig(){ if(hs<hSlides().length-1) hs++; else if(hc<CLI.length-1){hc++; hs=0;} else { hCerrar(); return; } hMostrar(); }
-function hAnt(){ if(hs>0) hs--; else if(hc>0){hc--; hs=CLI[hc].f.length-1;} hMostrar(); }
-function hAbrir(i){ hc=i; hs=0; hPausa=false; $('#visor').classList.add('on'); $('#visor').classList.remove('pausado'); document.body.classList.add('trabado'); hMostrar(); cancelAnimationFrame(hRaf); hT0=performance.now(); hRaf=requestAnimationFrame(hTick); }
-function hCerrar(){ $('#visor').classList.remove('on'); document.body.classList.remove('trabado'); cancelAnimationFrame(hRaf); pintarHistorias(); }
-document.addEventListener('click',e=>{ const h=e.target.closest('[data-hist]'); if(h) hAbrir(+h.dataset.hist); });
+function hSig(){ hk=(hk+1)%FOTOS.length; hMostrar(); }
+function hAnt(){ hk=(hk-1+FOTOS.length)%FOTOS.length; hMostrar(); }
+function hAbrir(k){ hk=k; $('#visor').classList.add('on'); document.body.classList.add('trabado'); hMostrar(); }
+function hCerrar(){ $('#visor').classList.remove('on'); document.body.classList.remove('trabado'); }
+document.addEventListener('click',e=>{ const h=e.target.closest('[data-foto]'); if(h) hAbrir(+h.dataset.foto); });
 $('#v-x').onclick=hCerrar;
-let pd=0, py=0, mov=false;
+let px=0, py=0;
 ['v-izq','v-der'].forEach(id=>{ const z=$('#'+id);
-  z.addEventListener('pointerdown',e=>{ pd=performance.now(); py=e.clientY; mov=false; hPausa=true; setTimeout(()=>{ if(hPausa&&pd) $('#visor').classList.add('pausado'); },250); });
-  z.addEventListener('pointermove',e=>{ if(pd&&e.clientY-py>60) mov=true; });
-  z.addEventListener('pointerup',()=>{ const largo=performance.now()-pd>300; pd=0; hPausa=false; $('#visor').classList.remove('pausado'); if(mov){ hCerrar(); return; } if(!largo){ id==='v-der'?hSig():hAnt(); } });
-  z.addEventListener('pointercancel',()=>{ pd=0; hPausa=false; $('#visor').classList.remove('pausado'); });
+  z.addEventListener('pointerdown',e=>{ px=e.clientX; py=e.clientY; });
+  z.addEventListener('pointerup',e=>{ const dx=e.clientX-px, dy=e.clientY-py;
+    if(dy>70&&Math.abs(dy)>Math.abs(dx)){ hCerrar(); return; }
+    if(Math.abs(dx)>50){ dx<0?hSig():hAnt(); return; }
+    id==='v-der'?hSig():hAnt(); });
 });
 addEventListener('keydown',e=>{ if(!$('#visor').classList.contains('on')) return; if(e.key==='ArrowRight') hSig(); if(e.key==='ArrowLeft') hAnt(); if(e.key==='Escape') hCerrar(); });
 /* aparecer al bajar, contadores y barra de progreso */
