@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rustika · Gestión</title>
-<meta name="claude:search" content="CRM y sistema de gestión para un taller de muebles de hierro y madera: clientes, pedidos en tablero por etapa, cobros y saldos, flete, calendario de entregas, gastos de insumos, retiros y cierre de cada mes. Diseño oscuro con menú lateral y acento naranja, para computadora y celular. Importa clientes desde chats exportados de WhatsApp.">
+<meta name="claude:search" content="CRM y sistema de gestión para un taller de muebles de hierro y madera: clientes, pedidos en tablero por etapa, cobros y saldos, flete, calendario de entregas, gastos de insumos, retiros y cierre de cada mes. Diseño oscuro con menú lateral y acento naranja, para computadora y celular. Importa clientes desde chats exportados de WhatsApp, muestra el catálogo con fotos y trae un asistente por sección al que se le dicta o escribe para cargar datos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -183,7 +183,58 @@ dialog form{display:flex;flex-direction:column;height:100%}
  .stack thead{display:none}.stack tr{display:grid;padding:10px 4px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--dim);font-size:12px}.stack td:empty{display:none}
  .line{grid-template-columns:minmax(0,1fr) 64px}.line .pr{grid-column:1}.pay{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
-@media(prefers-reduced-motion:reduce){aside{transition:none}}
+/* v3: portada, productos, chat */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;background:radial-gradient(120% 140% at 0% 0%,rgba(232,104,28,.28),transparent 55%),var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}
+.hero .big{font:800 88px/0.9 "Inter Tight",Inter,system-ui,sans-serif;color:#fff;letter-spacing:-.03em}
+.hero .lbl{font:700 20px "Inter Tight",Inter,system-ui,sans-serif;margin:6px 0 14px}
+.hero .mini{display:flex;gap:8px;flex-wrap:wrap}
+.hero .mini span{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--mut)}
+.hero .mini b{display:block;font:800 20px "Inter Tight",Inter,system-ui,sans-serif;color:var(--ink)}
+.hero .mini .bad b{color:var(--bad)}.hero .mini .w b{color:var(--warn)}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.dc{flex:0 0 200px;scroll-snap-align:start;background:var(--side);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer}
+.dc:hover{border-color:var(--or)}
+.dc .ph2{height:110px;background:var(--card2) center/cover no-repeat;position:relative}
+.dc .ph2 .tag{position:absolute;top:8px;left:8px}
+.dc div.tx{padding:10px 12px}.dc .t{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dc .s{color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th{width:40px;height:40px;border-radius:10px;background:var(--card2) center/cover no-repeat;flex:none}
+.pc .th{width:100%;height:96px;border-radius:9px;margin-bottom:10px}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.pr{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.pr:hover{border-color:var(--or)}
+.pr .im{aspect-ratio:4/3;background:var(--card2) center/cover no-repeat}
+.pr .bd{padding:12px 14px;display:grid;gap:4px}
+.pr .t{font-weight:700;line-height:1.25}.pr .pz{font:800 20px "Inter Tight",Inter,system-ui,sans-serif;color:var(--or2)}
+.pr .s{font-size:12px;color:var(--mut)}
+.webs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.wc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:10px}
+.wc h3{font-size:19px}.wc code{color:var(--mut);font-size:13px;overflow-wrap:anywhere}
+.askb{background:linear-gradient(135deg,#2a1a10,#1d1d21);border:1px solid rgba(232,104,28,.45);color:var(--or2)}
+.askb:hover{background:var(--orb)}
+.chatfab{position:fixed;right:22px;bottom:22px;z-index:9;border:0;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:800;padding:14px 20px;display:flex;gap:8px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5);min-height:52px}
+.chatfab svg{width:20px;height:20px}
+#dchat{width:min(520px,100vw)}
+#dchat form{height:100%}
+.msgs{flex:1;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.mg{max-width:88%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;font-size:14.5px;line-height:1.5}
+.mg.u{align-self:flex-end;background:var(--or);color:#fff;border-bottom-right-radius:4px}
+.mg.a{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.mg.t{align-self:flex-start;background:var(--okb);color:var(--ok);font-size:13px;font-weight:600;padding:6px 12px}
+.mg.e{align-self:flex-start;background:var(--badb);color:var(--bad);font-size:13px}
+.sugs{display:flex;gap:6px;flex-wrap:wrap;padding:0 20px 10px}
+.sugs button{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:99px;padding:7px 12px;font-size:13px;text-align:left}
+.sugs button:hover{border-color:var(--or);color:var(--ink)}
+.cin{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line);align-items:flex-end}
+.cin textarea{min-height:48px;max-height:160px;flex:1}
+.ib{border:0;width:48px;height:48px;border-radius:12px;background:var(--card2);color:var(--ink);display:grid;place-items:center;flex:none}
+.ib svg{width:21px;height:21px}
+.ib.send{background:var(--or);color:#fff}
+.ib.rec{background:var(--bad);color:#fff;animation:pl 1.2s infinite}
+@keyframes pl{50%{opacity:.6}}
+.inst{display:none;margin-bottom:8px;width:100%;justify-content:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hero .big{font-size:68px}.chatfab span{display:none}.chatfab{padding:14px}.inst{display:none!important}}
+@media(max-width:900px){.chatfab{right:16px;bottom:86px}}
+@media(prefers-reduced-motion:reduce){aside{transition:none}.ib.rec{animation:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -192,7 +243,7 @@ dialog form{display:flex;flex-direction:column;height:100%}
 <aside id="side">
   <div class="brand"><div class="logo">R</div><div><b>Rustika Hogar</b><small>Gestión del taller</small></div></div>
   <div id="nav"></div>
-  <div class="sbfoot"><span id="sync"><i class="off"></i>Conectando…</span></div>
+  <div class="sbfoot"><button class="btn g s inst" id="instBtn">Instalar como app</button><claude-share></claude-share><br><span id="sync"><i class="off"></i>Conectando…</span></div>
 </aside>
 <div>
 <div class="mtop"><button id="burger" aria-label="Abrir menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><b id="mtitle">Panel</b></div>
@@ -203,6 +254,7 @@ dialog form{display:flex;flex-direction:column;height:100%}
     <div class="ph"><h1>Panel del mes<small id="pnote"></small></h1>
       <div class="mnav"><button data-m="-1" aria-label="Mes anterior">‹</button><span id="mlabel"></span><button data-m="1" aria-label="Mes siguiente">›</button></div>
       <button class="btn g" data-new="cobro">+ Cobro</button><button class="btn" data-new="pedido">+ Pedido</button></div>
+    <div class="hero" id="hero"></div>
     <div id="cierreAlert"></div>
     <div class="kpis" id="kpis"></div>
     <div class="grid" style="margin-bottom:16px">
@@ -236,6 +288,18 @@ dialog form{display:flex;flex-direction:column;height:100%}
       <button class="btn g" id="calh">Hoy</button></div>
     <div class="row" style="margin-bottom:14px;gap:6px"><span class="tag b">Ingresó</span><span class="tag or">Entrega (meta 10 días)</span><span class="tag w">Faltan 2 días o menos</span><span class="tag bad">Atrasado</span><span class="tag ok">Entregado</span></div>
     <div class="cal" id="cal"></div>
+  </section>
+
+  <section class="view" id="v-productos">
+    <div class="ph"><h1>Productos<small>Tu catálogo con fotos y precios. Tocá uno para cambiar el precio; los pedidos nuevos usan ese precio.</small></h1></div>
+    <input id="qpr" placeholder="Buscar mueble…" style="margin-bottom:14px">
+    <div class="chips" id="fpr" style="margin-bottom:16px"></div>
+    <div class="prods" id="lprods"></div>
+  </section>
+
+  <section class="view" id="v-web">
+    <div class="ph"><h1>Mi web<small>Tus páginas y tus links para pasar a los clientes</small></h1></div>
+    <div class="webs" id="webs"></div>
   </section>
 
   <section class="view" id="v-gastos">
@@ -343,18 +407,41 @@ dialog form{display:flex;flex-direction:column;height:100%}
   <div class="df"><button class="btn" type="submit">Cerrar el mes</button></div>
 </form></dialog>
 
+<dialog id="dprod" class="sm"><form id="fprod">
+  <div class="dh"><h2 id="prt">Producto</h2><button type="button" class="xb" data-close aria-label="Cerrar">×</button></div>
+  <div class="db"><div class="pr" style="cursor:default"><div class="im" id="pr_im"></div></div>
+    <label>Precio ($)<input id="pr_p" type="number" inputmode="numeric" min="0" step="1" required></label>
+    <p class="note" id="pr_info"></p>
+    <label>Nota interna (costo, proveedor de sillas, medidas…)<textarea id="pr_n"></textarea></label></div>
+  <div class="df"><button class="btn" type="submit">Guardar</button><span class="sp"></span><button type="button" class="btn g" id="pr_reset">Volver al precio de la web</button></div>
+</form></dialog>
+
+<dialog id="dchat"><form id="fchat" style="display:flex;flex-direction:column">
+  <div class="dh"><h2 id="cht">Asistente</h2><button type="button" class="btn g s" id="chnew">Nueva</button><button type="button" class="xb" data-close aria-label="Cerrar">×</button></div>
+  <div class="msgs" id="msgs"></div>
+  <div class="sugs" id="sugs"></div>
+  <div class="cin"><button type="button" class="ib" id="mic" aria-label="Dictar" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <textarea id="cq" placeholder="Pedile algo o dictale: «Entró Ana de Pando, juego de mesa negro, seña 5.000 por transferencia»"></textarea>
+    <button class="ib send" type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</form></dialog>
+
+<button class="chatfab" id="chatfab" aria-label="Abrir asistente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Pedile a Claude</span></button>
+
+<script src="catalogo.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 {
-const CAT=[["Juego de comedor redondo + 4 sillas",11497],["Juego de mesa + 4 sillas",12897],["Sillas (negras o blancas)",1897],["Escritorio de hierro y madera",6497],["Estantería Nápoles",7497],["Mesa ratona chica",2897],["Mesa ratona / mesa de centro",3697],["Mesa rectangular de hierro y madera",7500],["Barra desayunadora en negro o blanco",9800],["Desayunador sin banquetas",6497],["Mesita ratona con metal desplegado",7500],["Banco con respaldo",5900],["Barra desayunadora con estantes",7897],["Taburetes con respaldo",1997],["Desayunador con 2 banquetas",9497],["Desayunador con 4 banquetas",12497],["Mesa con bancos para patio",16497],["Banco de patio",4490],["Estante esquinero",2300],["Rack para TV con 2 cajones",8497],["Rack para TV con rejilla",7900],["Banqueta alta",1797],["Rack Milano",6497],["Mesa auxiliar tipo C",2497],["Leñero con tapa de madera",3497],["Macetero para plantas",1897],["Perchero con banco y estante",9497],["Mesa ratona chica redonda",3497]];
+const CAT_OLD=[["Juego de comedor redondo + 4 sillas",11497],["Juego de mesa + 4 sillas",12897],["Sillas (negras o blancas)",1897],["Escritorio de hierro y madera",6497],["Estantería Nápoles",7497],["Mesa ratona chica",2897],["Mesa ratona / mesa de centro",3697],["Mesa rectangular de hierro y madera",7500],["Barra desayunadora en negro o blanco",9800],["Desayunador sin banquetas",6497],["Mesita ratona con metal desplegado",7500],["Banco con respaldo",5900],["Barra desayunadora con estantes",7897],["Taburetes con respaldo",1997],["Desayunador con 2 banquetas",9497],["Desayunador con 4 banquetas",12497],["Mesa con bancos para patio",16497],["Banco de patio",4490],["Estante esquinero",2300],["Rack para TV con 2 cajones",8497],["Rack para TV con rejilla",7900],["Banqueta alta",1797],["Rack Milano",6497],["Mesa auxiliar tipo C",2497],["Leñero con tapa de madera",3497],["Macetero para plantas",1897],["Perchero con banco y estante",9497],["Mesa ratona chica redonda",3497]];
+const CAT0=(window.CATALOGO||CAT_OLD.map((c,i)=>({id:"x"+i,n:c[0],p:c[1],c:"",d:"",img:[]})));
+const CATS={comedor:"Comedor",living:"Living",oficina:"Oficina",orden:"Orden y guardado",patio:"Patio"};
 const EST=[["ingresado","Ingresado","var(--blue)"],["fabricando","En fabricación","var(--warn)"],["listo","Listo para entregar","var(--or2)"],["entregado","Entregado","var(--ok)"],["cancelado","Cancelado","var(--dim)"]];
 const ETA=[["consulta","Consulta","b"],["presupuesto","Presupuesto","w"],["cliente","Cliente","ok"],["perdido","No compró",""]];
 const ORI=["WhatsApp","Instagram","Facebook","Web","Recomendado","Otro"];
 const GCAT=["Madera","Hierro / caños","Sillas y banquetas compradas","Pintura y terminación","Tornillería y herrajes","Flete y combustible","Herramientas","Publicidad","Otros"];
 const ENV={yo:"Lo llevo yo",agencia:"Agencia",retira:"Retira"};
 const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","setiembre","octubre","noviembre","diciembre"];
-const IC={panel:'<path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/>',clientes:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-6M22 21c0-3-2-5-4-5.5"/>',pedidos:'<path d="M4 7h16v13H4zM8 7V4h8v3M4 12h16"/>',calendario:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',gastos:'<path d="M3 7h18v12H3zM3 11h18M7 15h3"/>',retiros:'<path d="M12 3v14M6 11l6 6 6-6M4 21h16"/>',cierres:'<path d="M5 3h14v18l-7-4-7 4z"/><path d="M9 9l2 2 4-4"/>'};
-const VIEWS=[["panel","Panel","Panel"],["clientes","Clientes","Clientes"],["pedidos","Pedidos","Pedidos"],["calendario","Calendario","Agenda"],["gastos","Insumos y gastos","Gastos"],["retiros","Retiros","Retiros"],["cierres","Cierres de mes","Cierres"]];
+const IC={productos:'<path d="M4 10h16v3H4zM6 13v7M18 13v7M7 10V6h10v4"/>',web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',panel:'<path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/>',clientes:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-6M22 21c0-3-2-5-4-5.5"/>',pedidos:'<path d="M4 7h16v13H4zM8 7V4h8v3M4 12h16"/>',calendario:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',gastos:'<path d="M3 7h18v12H3zM3 11h18M7 15h3"/>',retiros:'<path d="M12 3v14M6 11l6 6 6-6M4 21h16"/>',cierres:'<path d="M5 3h14v18l-7-4-7 4z"/><path d="M9 9l2 2 4-4"/>'};
+const VIEWS=[["panel","Panel","Panel"],["clientes","Clientes","Clientes"],["pedidos","Pedidos","Pedidos"],["productos","Productos","Productos"],["web","Mi web","Web"],["calendario","Calendario","Agenda"],["gastos","Insumos y gastos","Gastos"],["retiros","Retiros","Retiros"],["cierres","Cierres de mes","Cierres"]];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fm=n=>(n<0?"− ":"")+"$ "+Math.abs(Math.round(+n||0)).toLocaleString("es-UY");
@@ -371,7 +458,10 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const dig=s=>String(s||"").replace(/\D/g,"");
 const waNum=t=>{const d=dig(t);return d?(d.startsWith("598")?d:"598"+d.replace(/^0/,"")):""};
 const ini=n=>!/\p{L}/u.test(n||"")?"☎":String(n).trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"?";
-const S={pedidos:{},gastos:{},retiros:{},clientes:{},cierres:{}};
+const S={pedidos:{},gastos:{},retiros:{},clientes:{},cierres:{},productos:{}};
+const cat=()=>CAT0.map(c=>{const o=S.productos[c.id]||{};return{...c,base:c.p,p:+o.precio||c.p,nota:o.nota||""}});
+const prodImg=n=>{const c=CAT0.find(c=>c.n===n);return c&&c.img&&c.img[0]||""};
+const pedImg=p=>{for(const i of p.items||[]){const u=prodImg(i.prod);if(u)return u}return""};
 let db=null,local=false,mes=mesHoy();
 
 /* ---------- datos ---------- */
@@ -445,7 +535,8 @@ document.addEventListener("click",e=>{if($("side").classList.contains("open")&&!
 
 /* ---------- vistas ---------- */
 function prow(p){const u=urg(p),s=saldo(p);
-  return`<div class="r" data-ped="${esc(p.id)}"><div class="av">${esc(ini(p.cliente?.nombre))}</div><div><div class="t">${esc(p.cliente?.nombre||"Sin nombre")}</div><div class="s">${esc(desc(p))}</div></div>
+  const im=pedImg(p);
+  return`<div class="r" data-ped="${esc(p.id)}">${im?`<div class="th" style="background-image:url('${esc(im)}')"></div>`:`<div class="av">${esc(ini(p.cliente?.nombre))}</div>`}<div><div class="t">${esc(p.cliente?.nombre||"Sin nombre")}</div><div class="s">${esc(desc(p))}</div></div>
   <div class="e"><span class="tag ${u.c}">${esc(u.t)}</span><div class="mut" style="margin-top:4px">${s>0?`debe <b class="bad">${fm(s)}</b>`:`<span class="ok">pagado</span>`}</div></div></div>`}
 function rPanel(){
   const st=stats(mes),isCur=mes===mesHoy(),ci=S.cierres[mes];
@@ -493,7 +584,7 @@ function rPedidos(){
       if(k==="entregado")col=col.filter(p=>inM(p.entregado||p.entrega,mesHoy())||q);
       col.sort((a,b)=>a.entrega<b.entrega?-1:1);
       return`<div class="col"><h4><i style="background:${c}"></i>${t}<small>${col.length}</small></h4>${col.map(p=>{const u=urg(p),s=saldo(p);
-        return`<div class="pc" data-ped="${esc(p.id)}"><div class="t">${esc(p.cliente?.nombre||"Sin nombre")}</div><div class="s">${esc(desc(p))}</div>
+        const im=pedImg(p);return`<div class="pc" data-ped="${esc(p.id)}">${im?`<div class="th" style="background-image:url('${esc(im)}')"></div>`:""}<div class="t">${esc(p.cliente?.nombre||"Sin nombre")}</div><div class="s">${esc(desc(p))}</div>
         <div class="f"><span class="tag ${u.c}">${esc(u.t)}</span>${s>0?`<span class="tag bad">Debe ${fm(s)}</span>`:`<span class="tag ok">Pagado</span>`}${i<3?`<button class="adv" data-adv="${esc(p.id)}" title="Pasar a ${EST[i+1][1]}">${EST[i+1][1].split(" ")[0]} →</button>`:""}</div></div>`}).join("")||'<div class="empty">Vacío</div>'}${k==="entregado"?'<p class="note">Muestra los entregados de este mes</p>':""}</div>`}).join("")}</div>`;
   }else{
     if(pMode==="deben")ps=ps.filter(p=>saldo(p)>0);
@@ -538,7 +629,7 @@ function rCierres(){
     ${c?`<p class="note">Cerrado el ${esc(fd(c.cerradoEl))}${cambio?` · <span class="bad">cambiaron datos después del cierre (hoy da ${fm(st.caja)})</span>`:""}</p><div class="row" style="margin-top:10px"><button class="btn g s" data-close-m="${m}">${cambio?"Volver a cerrar":"Ver"}</button><button class="btn g s" data-open-m="${m}">Reabrir</button></div>`
       :cur?`<p class="note">Se va sumando solo hasta el último día del mes.</p>`:`<button class="btn s" data-close-m="${m}">Cerrar mes</button>`}</div>`}).join("");
 }
-function render(){navHTML();rPanel();rClientes();rPedidos();rCal();rGastos();rRetiros();rCierres()}
+function render(){$("dlprod").innerHTML=cat().map(c=>`<option value="${esc(c.n)}">${esc(fm(c.p))}</option>`).join("");rProductos();rWeb();rHero();navHTML();rPanel();rClientes();rPedidos();rCal();rGastos();rRetiros();rCierres()}
 
 /* ---------- eventos generales ---------- */
 document.addEventListener("click",e=>{
@@ -571,7 +662,7 @@ function itemRow(i={}){
   <label class="pr">Precio c/u ($)<input class="ipr" type="number" min="0" step="1" inputmode="numeric" value="${esc(i.precio??"")}"></label>
   <button type="button" class="x" aria-label="Quitar">×</button>
   <label style="grid-column:1/-1">Detalle (color, medida)<input class="id" value="${esc(i.det||"")}"></label>`;
-  d.querySelector(".ip").addEventListener("change",e=>{const c=CAT.find(c=>c[0]===e.target.value);if(c){d.querySelector(".ipr").value=c[1];sum()}});
+  d.querySelector(".ip").addEventListener("change",e=>{const c=cat().find(c=>c.n===e.target.value);if(c){d.querySelector(".ipr").value=c.p;sum()}});
   d.querySelector(".x").onclick=()=>{d.remove();sum()};$("p_items").append(d);
 }
 function payRow(x={}){
@@ -614,14 +705,15 @@ $("p_addit").onclick=()=>{itemRow({});sum()};$("p_addpay").onclick=()=>{payRow({
 $("fped").addEventListener("input",sum);$("fped").addEventListener("change",sum);
 $("p_ing").addEventListener("change",e=>{if(e.target.value)$("p_ent").value=addD(e.target.value,10);sum()});
 $("p_nom").addEventListener("change",e=>{const x=clientes().find(x=>x.nombre===e.target.value);if(x){edPCli=x.id||null;if(!$("p_tel").value){$("p_tel").value=x.tel||"";$("p_loc").value=x.localidad||"";$("p_dir").value=x.dir||""}sum()}});
-$("fped").addEventListener("submit",e=>{e.preventDefault();const p=readPed();if(!p.cliente.nombre)return;
-  const old=edP?S.pedidos[edP]:null;p.creado=old?.creado||new Date().toISOString();p.editado=new Date().toISOString();
+$("fped").addEventListener("submit",e=>{e.preventDefault();const p=readPed();if(!p.cliente.nombre)return;savePed(p,edP,edPCli);$("dped").close()});
+function savePed(p,pid,cidHint){
+  const old=pid?S.pedidos[pid]:null;p.creado=old?.creado||new Date().toISOString();p.editado=new Date().toISOString();
   if(p.estado==="entregado")p.entregado=old?.entregado||hoy();
-  let cid=edPCli;const c0=cid&&S.clientes[cid];
+  let cid=cidHint;const c0=cid&&S.clientes[cid];
   if(!c0){const t=dig(p.cliente.tel).slice(-8),n=p.cliente.nombre.toLowerCase();const f=Object.entries(S.clientes).find(([k,c])=>(t&&dig(c.tel).slice(-8)===t)||(c.nombre||"").toLowerCase()===n);cid=f?f[0]:uid()}
   const cc=S.clientes[cid]||{origen:"WhatsApp",creado:new Date().toISOString()};
   put("clientes",cid,{...cc,nombre:p.cliente.nombre,tel:p.cliente.tel||cc.tel||"",localidad:p.cliente.localidad||cc.localidad||"",dir:p.cliente.dir||cc.dir||"",etapa:"cliente",ultimo:[cc.ultimo||"",p.ingreso].sort().pop()});
-  p.clienteId=cid;put("pedidos",edP||uid(),p);$("dped").close()});
+  p.clienteId=cid;const id=pid||uid();put("pedidos",id,p);return id}
 $("p_del").onclick=e=>arm(e.target,()=>{del("pedidos",edP);$("dped").close()});
 
 /* ---------- cliente ---------- */
@@ -716,8 +808,132 @@ $("fwa").addEventListener("submit",e=>{e.preventDefault();let n=0;
     put("clientes",id,{...o,nombre:o.nombre||nombre,tel:o.tel||tel,localidad:o.localidad||"",dir:o.dir||"",etapa:o.etapa||(r.dup?.ps?.length?"cliente":"consulta"),origen:o.origen||"WhatsApp",notas:o.notas||"",waResumen:r.waResumen,primero:o.primero||r.primero,ultimo:[o.ultimo||"",r.ultimo].sort().pop(),creado:o.creado||new Date().toISOString()});n++});
   $("dwa").close();flash(n+" clientes importados");location.hash="clientes"});
 
+/* ---------- portada: pedidos para entregar ---------- */
+function rHero(){
+  const ab=pedidos().filter(p=>!["entregado","cancelado"].includes(p.estado)).sort((a,b)=>a.entrega<b.entrega?-1:1);
+  const d=p=>dif(p.entrega,hoy());
+  const atr=ab.filter(p=>d(p)<0).length,hm=ab.filter(p=>d(p)>=0&&d(p)<=1).length,sem=ab.filter(p=>d(p)>=0&&d(p)<=7).length,listos=ab.filter(p=>p.estado==="listo").length;
+  $("hero").innerHTML=`<div><div class="big num">${ab.length}</div><div class="lbl">${ab.length===1?"pedido para entregar":"pedidos para entregar"}</div>
+    <div class="mini"><span class="${atr?"bad":""}"><b>${atr}</b>atrasados</span><span class="${hm?"w":""}"><b>${hm}</b>hoy o mañana</span><span><b>${sem}</b>esta semana</span><span><b>${listos}</b>listos</span></div></div>
+    <div class="strip">${ab.slice(0,12).map(p=>{const u=urg(p),im=pedImg(p);return`<div class="dc" data-ped="${esc(p.id)}"><div class="ph2" style="${im?`background-image:url('${esc(im)}')`:""}"><span class="tag ${u.c}">${esc(u.t)}</span></div><div class="tx"><div class="t">${esc(p.cliente?.nombre||"Sin nombre")}</div><div class="s">${esc(fd(p.entrega))} · ${esc(desc(p))}</div></div></div>`}).join("")||'<div class="empty" style="flex:1">No tenés pedidos pendientes. Cargá uno con + Pedido o pedíselo al asistente.</div>'}</div>`;
+}
+
+/* ---------- productos y web ---------- */
+let fPr="todos";
+function vendidos(n){let c=0;pedidos().filter(p=>p.estado!=="cancelado").forEach(p=>(p.items||[]).forEach(i=>{if(i.prod===n)c+=+i.cant||1}));return c}
+function rProductos(){
+  $("fpr").innerHTML=[["todos","Todos"],...Object.entries(CATS)].map(c=>`<button class="chip ${fPr===c[0]?"on":""}" data-fp="${c[0]}">${c[1]}</button>`).join("");
+  const q=$("qpr").value.trim().toLowerCase();
+  const ls=cat().filter(c=>(fPr==="todos"||c.c===fPr)&&(!q||c.n.toLowerCase().includes(q)));
+  $("lprods").innerHTML=ls.map(c=>{const v=vendidos(c.n);return`<div class="pr" data-prod="${esc(c.id)}"><div class="im" style="${c.img[0]?`background-image:url('${esc(c.img[0])}')`:""}"></div><div class="bd"><div class="t">${esc(c.n)}</div><div class="pz">${fm(c.p)}</div>
+    <div class="s">${esc(CATS[c.c]||"")}${c.p!==c.base?" · precio cambiado (web "+fm(c.base)+")":""}${v?" · "+v+" vendidos":""}</div></div></div>`}).join("")||'<div class="empty">No encontré ese mueble</div>';
+}
+const WEBS=[["Web de Navidad (nueva)","https://maurireixach-gif.github.io/rustika-hogar/","Tienda con carrito que manda el pedido por WhatsApp. Es la que vamos a pasar a tu dominio."],["Web en Lovable","https://rustikahogar.lovable.app/","La web original. Sigue andando."],["WhatsApp del negocio","https://wa.me/59895787602","Link directo para que te escriban: 095 787 602."]];
+function rWeb(){
+  $("webs").innerHTML=WEBS.map(([t,u,d])=>`<div class="wc"><h3>${esc(t)}</h3><p class="note">${esc(d)}</p><code>${esc(u)}</code><div class="row"><a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Abrir</a><button class="btn g" data-copy="${esc(u)}">Copiar link</button></div></div>`).join("")
+   +`<div class="wc"><h3>Dominio propio</h3><p class="note">Cuando compres el dominio, la web nueva pasa a vivir ahí y el link se actualiza acá.</p><span class="tag w">Pendiente</span></div>`;
+}
+$("qpr").addEventListener("input",rProductos);
+let edPr=null;
+document.addEventListener("click",e=>{let b;
+  if(b=e.target.closest("[data-fp]")){fPr=b.dataset.fp;rProductos();return}
+  if(b=e.target.closest("[data-copy]")){navigator.clipboard?.writeText(b.dataset.copy).then(()=>{b.textContent="¡Copiado!";setTimeout(()=>b.textContent="Copiar link",1500)},()=>{b.textContent="No se pudo copiar"});return}
+  if(b=e.target.closest("[data-prod]")){const c=cat().find(x=>x.id===b.dataset.prod);if(!c)return;edPr=c;
+    $("prt").textContent=c.n;$("pr_im").style.backgroundImage=c.img[0]?`url('${c.img[0]}')`:"";$("pr_p").value=c.p;$("pr_n").value=c.nota||"";
+    $("pr_info").textContent="Precio en la web: "+fm(c.base)+" · vendidos: "+vendidos(c.n)+(c.d?" · "+c.d:"");$("dprod").showModal()}
+});
+$("fprod").addEventListener("submit",e=>{e.preventDefault();put("productos",edPr.id,{precio:+$("pr_p").value||edPr.base,nota:$("pr_n").value.trim()});$("dprod").close()});
+$("pr_reset").onclick=()=>{put("productos",edPr.id,{precio:edPr.base,nota:$("pr_n").value.trim()});$("dprod").close()};
+
+/* ---------- asistente (chat por sección) ---------- */
+let ask=null,dict=null,busy=false;const chats={};
+const SUG={panel:["¿Cómo viene el mes?","¿Qué tengo que entregar esta semana?","¿Quién me debe plata?"],
+ clientes:["Agregá a Juan Pérez de Pando, 099 123 456, preguntó por el rack Milano","¿Qué consultas tengo sin responder hace más de una semana?"],
+ pedidos:["Entró Ana de Canelones: juego de mesa + 4 sillas negro, seña 5.000 por transferencia, flete 800, lo llevo yo","Pasá a listo el pedido de Ana"],
+ productos:["Subí 10% los precios de comedor","¿Qué mueble se vende más?"],web:["Escribime un mensaje para pasarle la web a un cliente"],
+ calendario:["¿Qué entregas tengo esta semana y en qué orden me conviene?","Pasá la entrega de Ana al viernes"],
+ gastos:["Compré 4 sillas negras a 750 cada una para el pedido de Ana","Gasté 3.200 en madera en la barraca"],retiros:["Retiré 5.000 hoy","¿Cuánto puedo retirar este mes?"],
+ cierres:["Cerrá el mes pasado","Compará este mes con el anterior"]};
+function ctx(){
+  const ab=pedidos().filter(p=>p.estado!=="cancelado").sort((a,b)=>a.ingreso<b.ingreso?1:-1).slice(0,60).map(p=>({id:p.id,cliente:p.cliente?.nombre,tel:p.cliente?.tel,localidad:p.cliente?.localidad,muebles:desc(p),ingreso:p.ingreso,entrega:p.entrega,estado:p.estado,envio:p.envio,total:total(p),pagado:pagado(p),debe:saldo(p)}));
+  const cl=clientes().slice(0,100).map(c=>({id:c.id||null,nombre:c.nombre,tel:c.tel,localidad:c.localidad,etapa:c.etapa,ultimo:c.ult,notas:(c.notas||"").slice(0,120)}));
+  const st=m=>{const x=stats(m);return{mes:m,vendido:x.ventas,cobrado:x.cobrado,insumos:x.gastos,fletes:x.fletes,ganancia:x.ganancia,retiros:x.retiros,caja:x.caja,pedidos_nuevos:x.pedidos,cerrado:!!S.cierres[m]}};
+  return JSON.stringify({hoy:hoy(),seccion_abierta:VIEWS.find(v=>v[0]===view)[1],mes_actual:st(mesHoy()),mes_anterior:st(addM(mesHoy(),-1)),catalogo:cat().map(c=>({producto:c.n,precio:c.p,categoria:c.c})),categorias_gasto:GCAT,pedidos:ab,clientes:cl});
+}
+const INSTR=`Sos el asistente de Rustika Hogar, un taller de muebles de hierro y madera en Uruguay (pesos uruguayos). Le hablás a Mauri, el dueño: español rioplatense, corto y claro, sin relleno.
+Podés leer los datos que te paso abajo y CARGAR cosas con las herramientas (pedidos, cobros, gastos, retiros, clientes, precios, cierres de mes, cambiar estado o fecha de un pedido).
+Reglas del negocio: la fecha de entrega se pone a 10 días del ingreso (al cliente se le prometen 15). El flete puede ser "yo" (lo lleva él), "agencia" o "retira". Hay cosas que compra hechas (sillas, banquetas): van como gasto categoría "Sillas y banquetas compradas". El mes va del 1 al último día.
+Cuando Mauri te dicte algo para cargar, cargalo directo con la herramienta si tenés lo necesario; si falta algo importante (el monto, de qué cliente o pedido es), preguntá solo eso. Si un mueble coincide con el catálogo, usá ese nombre exacto y su precio salvo que diga otro. Nunca inventes montos ni clientes. Después de cargar, confirmá en una línea qué quedó. Para fechas usá AAAA-MM-DD; "hoy" es la fecha de hoy de abajo.
+Si te pide algo que no podés hacer acá (mandar WhatsApp, cambiar la web), decilo y ofrecé el texto listo para copiar.
+DATOS ACTUALES:
+`;
+const pedBy=x=>{if(!x)return null;if(S.pedidos[x])return x;const n=String(x).toLowerCase();const f=pedidos().filter(p=>(p.cliente?.nombre||"").toLowerCase().includes(n)&&p.estado!=="cancelado").sort((a,b)=>a.ingreso<b.ingreso?1:-1)[0];return f?f.id:null};
+const TOOLS=[
+ {name:"crear_pedido",description:"Carga un pedido nuevo (y crea o actualiza el cliente).",inputSchema:{type:"object",properties:{cliente:{type:"string"},telefono:{type:"string"},localidad:{type:"string"},direccion:{type:"string"},items:{type:"array",items:{type:"object",properties:{producto:{type:"string"},cantidad:{type:"number"},precio:{type:"number",description:"precio unitario; si no lo dice, el del catálogo"},detalle:{type:"string"}},required:["producto"]}},envio:{type:"string",enum:["yo","agencia","retira"]},agencia:{type:"string"},flete:{type:"number",description:"lo que se le cobra al cliente"},costo_flete:{type:"number"},sena:{type:"number"},medio_pago:{type:"string",enum:["Efectivo","Transferencia","Mercado Pago","Otro"]},fecha_ingreso:{type:"string"},fecha_entrega:{type:"string"},notas:{type:"string"}},required:["cliente","items"]},
+  execute(a){const ing=a.fecha_ingreso||hoy();const items=(a.items||[]).map(i=>{const c=cat().find(c=>c.n.toLowerCase()===String(i.producto).toLowerCase());return{prod:c?c.n:i.producto,cant:+i.cantidad||1,precio:i.precio!=null?+i.precio:(c?c.p:0),det:i.detalle||""}});
+   const p={cliente:{nombre:a.cliente,tel:a.telefono||"",localidad:a.localidad||"",dir:a.direccion||""},items,envio:a.envio||"yo",flete:+a.flete||0,agencia:a.agencia||"",fcosto:+a.costo_flete||0,ingreso:ing,entrega:a.fecha_entrega||addD(ing,10),estado:"ingresado",pagos:a.sena?[{fecha:ing,monto:+a.sena,medio:a.medio_pago||"Efectivo"}]:[],notas:a.notas||""};
+   const id=savePed(p,null,null);return{ok:true,pedido_id:id,total:total(p),debe:saldo(p),entrega:p.entrega,_msg:"Pedido de "+a.cliente+" cargado · total "+fm(total(p))}}},
+ {name:"agregar_cobro",description:"Anota un pago de un cliente en un pedido.",inputSchema:{type:"object",properties:{pedido:{type:"string",description:"id del pedido o nombre del cliente"},monto:{type:"number"},medio:{type:"string",enum:["Efectivo","Transferencia","Mercado Pago","Otro"]},fecha:{type:"string"}},required:["pedido","monto"]},
+  execute(a){const id=pedBy(a.pedido);if(!id)throw new Error("No encontré ese pedido");const p=S.pedidos[id];const n={...p,pagos:[...(p.pagos||[]),{fecha:a.fecha||hoy(),monto:+a.monto,medio:a.medio||"Efectivo"}],editado:new Date().toISOString()};put("pedidos",id,n);return{ok:true,debe_ahora:saldo(n),_msg:"Cobro de "+fm(a.monto)+" a "+p.cliente?.nombre+" · debe "+fm(saldo(n))}}},
+ {name:"actualizar_pedido",description:"Cambia estado, fecha de entrega, flete, envío o notas de un pedido.",inputSchema:{type:"object",properties:{pedido:{type:"string"},estado:{type:"string",enum:EST.map(e=>e[0])},fecha_entrega:{type:"string"},flete:{type:"number"},costo_flete:{type:"number"},envio:{type:"string",enum:["yo","agencia","retira"]},agencia:{type:"string"},notas:{type:"string"}},required:["pedido"]},
+  execute(a){const id=pedBy(a.pedido);if(!id)throw new Error("No encontré ese pedido");const p={...S.pedidos[id]};if(a.estado){p.estado=a.estado;if(a.estado==="entregado")p.entregado=hoy()}if(a.fecha_entrega)p.entrega=a.fecha_entrega;if(a.flete!=null)p.flete=+a.flete;if(a.costo_flete!=null)p.fcosto=+a.costo_flete;if(a.envio)p.envio=a.envio;if(a.agencia!=null)p.agencia=a.agencia;if(a.notas!=null)p.notas=a.notas;p.editado=new Date().toISOString();put("pedidos",id,p);return{ok:true,_msg:"Pedido de "+p.cliente?.nombre+" actualizado"}}},
+ {name:"crear_gasto",description:"Anota un gasto o compra de insumos.",inputSchema:{type:"object",properties:{concepto:{type:"string"},monto:{type:"number",description:"total"},categoria:{type:"string",enum:GCAT},proveedor:{type:"string"},fecha:{type:"string"},pedido:{type:"string",description:"id o cliente del pedido al que corresponde, si corresponde"}},required:["concepto","monto"]},
+  execute(a){const pid=a.pedido?pedBy(a.pedido):"";put("gastos",uid(),{fecha:a.fecha||hoy(),monto:+a.monto,concepto:a.concepto,cat:GCAT.includes(a.categoria)?a.categoria:"Otros",prov:a.proveedor||"",pedido:pid||""});return{ok:true,_msg:"Gasto: "+a.concepto+" · "+fm(a.monto)}}},
+ {name:"crear_retiro",description:"Anota plata que Mauri saca del negocio.",inputSchema:{type:"object",properties:{monto:{type:"number"},quien:{type:"string"},nota:{type:"string"},fecha:{type:"string"}},required:["monto"]},
+  execute(a){put("retiros",uid(),{fecha:a.fecha||hoy(),monto:+a.monto,quien:a.quien||"Mauri",nota:a.nota||""});return{ok:true,_msg:"Retiro de "+fm(a.monto)}}},
+ {name:"guardar_cliente",description:"Crea o actualiza un cliente (consulta, presupuesto, etc.).",inputSchema:{type:"object",properties:{cliente_id:{type:"string"},nombre:{type:"string"},telefono:{type:"string"},localidad:{type:"string"},etapa:{type:"string",enum:ETA.map(e=>e[0])},origen:{type:"string",enum:ORI},notas:{type:"string"}},required:["nombre"]},
+  execute(a){let id=a.cliente_id&&S.clientes[a.cliente_id]?a.cliente_id:null;if(!id){const t=dig(a.telefono).slice(-8),n=a.nombre.toLowerCase();const f=Object.entries(S.clientes).find(([k,c])=>(t&&dig(c.tel).slice(-8)===t)||(c.nombre||"").toLowerCase()===n);id=f?f[0]:uid()}
+   const o=S.clientes[id]||{creado:new Date().toISOString(),origen:"WhatsApp",etapa:"consulta"};put("clientes",id,{...o,nombre:a.nombre,tel:a.telefono??o.tel??"",localidad:a.localidad??o.localidad??"",etapa:a.etapa||o.etapa,origen:a.origen||o.origen,notas:a.notas??o.notas??"",ultimo:hoy()});return{ok:true,_msg:"Cliente "+a.nombre+" guardado"}}},
+ {name:"cambiar_precio",description:"Cambia el precio de un producto del catálogo.",inputSchema:{type:"object",properties:{producto:{type:"string"},precio:{type:"number"}},required:["producto","precio"]},
+  execute(a){const c=cat().find(c=>c.n.toLowerCase()===String(a.producto).toLowerCase())||cat().find(c=>c.n.toLowerCase().includes(String(a.producto).toLowerCase()));if(!c)throw new Error("No está en el catálogo");put("productos",c.id,{precio:Math.round(+a.precio),nota:c.nota||""});return{ok:true,_msg:c.n+" ahora a "+fm(a.precio)}}},
+ {name:"cerrar_mes",description:"Cierra un mes (AAAA-MM) y guarda sus números.",inputSchema:{type:"object",properties:{mes:{type:"string"}},required:["mes"]},
+  execute(a){const st=stats(a.mes);put("cierres",a.mes,{mes:a.mes,ventas:st.ventas,cobrado:st.cobrado,gastos:st.gastos,fletes:st.fletes,ganancia:st.ganancia,retiros:st.retiros,caja:st.caja,pedidos:st.pedidos,entregados:st.entregados,cerradoEl:hoy(),nota:"Cerrado desde el asistente"});return{ok:true,caja:st.caja,_msg:"Cerré "+mName(a.mes)}}},
+ {name:"ver_movimientos",description:"Lista gastos, retiros y cobros de un mes (AAAA-MM).",inputSchema:{type:"object",properties:{mes:{type:"string"}},required:["mes"]},
+  execute(a){const m=a.mes;return{gastos:Object.values(S.gastos).filter(g=>inM(g.fecha,m)),retiros:Object.values(S.retiros).filter(r=>inM(r.fecha,m)),cobros:pedidos().flatMap(p=>(p.pagos||[]).filter(x=>inM(x.fecha,m)).map(x=>({...x,cliente:p.cliente?.nombre})))}}},
+ {name:"ir_a",description:"Abre una sección del sistema.",inputSchema:{type:"object",properties:{seccion:{type:"string",enum:VIEWS.map(v=>v[0])}},required:["seccion"]},execute(a){location.hash=a.seccion;return{ok:true}}}
+].map(t=>({...t,execute:async a=>{try{const r=await t.execute(a);if(r&&r._msg)addMsg("t","✓ "+r._msg);return r}catch(e){addMsg("e",e.message);throw e}}}));
+function chatOf(){return chats[view]=chats[view]||[]}
+function addMsg(k,t){const d=document.createElement("div");d.className="mg "+k;d.textContent=t;$("msgs").append(d);$("msgs").scrollTop=1e9;return d}
+function drawChat(){const name=VIEWS.find(v=>v[0]===view)[1];$("cht").textContent="Asistente · "+name;$("msgs").innerHTML="";
+  const h=chatOf();if(!h.length)addMsg("a",ask?"Hola Mauri. Estás en "+name+". Pedime lo que necesites o dictame lo que entró y lo cargo yo.":"El asistente funciona cuando abrís el sistema desde Claude.");
+  h.forEach(m=>addMsg(m.role==="user"?"u":"a",m.content));
+  $("sugs").innerHTML=h.length?"":(SUG[view]||[]).map(s=>`<button type="button" data-sug="${esc(s)}">${esc(s)}</button>`).join("")}
+function openChat(){drawChat();$("dchat").showModal();$("cq").focus()}
+$("chatfab").onclick=openChat;
+$("chnew").onclick=()=>{chats[view]=[];drawChat()};
+$("sugs").addEventListener("click",e=>{const b=e.target.closest("[data-sug]");if(b){$("cq").value=b.dataset.sug;$("cq").focus()}});
+$("cq").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("fchat").requestSubmit()}});
+$("fchat").addEventListener("submit",async e=>{e.preventDefault();const q=$("cq").value.trim();if(!q||busy)return;
+  if(dictOn)try{await dict.stop()}catch(_){}
+  if(!ask){addMsg("e","El asistente funciona cuando abrís el sistema desde Claude.");return}
+  const h=chatOf();h.push({role:"user",content:q});$("cq").value="";$("sugs").innerHTML="";addMsg("u",q);
+  const bub=addMsg("a","Pensando…");busy=true;
+  const msgs=h.map((m,i)=>i===0?{role:"user",content:INSTR+ctx()+"\n\nMENSAJE DE MAURI:\n"+m.content}:i===h.length-1&&h.length>1?{role:"user",content:"(datos actualizados: "+ctx()+")\n\n"+m.content}:m);
+  try{const r=await ask(msgs,{tools:TOOLS,cache:false,modelTier:"default",onText:({text})=>{bub.textContent=text||"Pensando…";$("msgs").scrollTop=1e9}});
+    bub.textContent=r.text||"Listo.";h.push({role:"assistant",content:r.text||"Listo."})}
+  catch(err){bub.className="mg e";bub.textContent=err.code==="rate_limited"?"Muchas consultas seguidas: esperá un minuto y probá de nuevo.":err.code==="not_granted"?"No diste permiso para usar a Claude acá.":"No pude responder: "+(err.message||"error");h.pop()}
+  busy=false;$("msgs").append(bub);$("msgs").scrollTop=1e9});
+/* dictado */
+let dictOn=false,dictBase="";
+$("mic").onclick=()=>{if(!dict)return;
+  if(dictOn){dict.stop().catch(()=>{});return}
+  dictBase=$("cq").value?$("cq").value.trimEnd()+" ":"";
+  dict.start().catch(e=>{if(e&&e.code==="not_granted")$("mic").style.display="none"})};
+
 /* ---------- arranque ---------- */
-$("dlprod").innerHTML=CAT.map(c=>`<option value="${esc(c[0])}">`).join("");
+document.querySelectorAll(".view .ph").forEach(ph=>{const b=document.createElement("button");b.type="button";b.className="btn askb";b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Pedile a Claude';b.onclick=openChat;ph.append(b)});
+(async()=>{
+  try{ask=await window.claude?.use?.("sample")}catch(e){ask=null}
+  try{dict=await window.claude?.use?.("dictation")}catch(e){dict=null}
+  if(dict){$("mic").style.display="";
+    dict.onPartial(({text})=>{$("cq").value=dictBase+text});
+    dict.onFinal(({text})=>{dictBase=dictBase+text+" ";$("cq").value=dictBase});
+    dict.onState(({state})=>{dictOn=state==="listening";$("mic").classList.toggle("rec",dictOn)})}
+  try{const dk=await window.claude?.use?.("desktop");const ins=dk?.install;if(ins){const st=await ins.state();const b=$("instBtn");
+    if(st==="available"){b.style.display="flex";b.onclick=()=>ins.request().catch(()=>{})}
+    else if(st==="installed"&&ins.open){b.style.display="flex";b.textContent="Abrir la app";b.onclick=()=>ins.open()}}}catch(e){}
+})();
+
 show(location.hash.slice(1));render();
 const goLocal=()=>{if(db)return;local=true;loadLocal();$("banner").style.display="flex";setSync();render()};
 const tmo=setTimeout(goLocal,15000);
