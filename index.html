@@ -462,6 +462,7 @@ footer a{color:#fff}
 @keyframes onda{to{transform:scale(1.6);opacity:0}}
 @media (min-width:760px){.escena{height:300px}.tl{grid-template-columns:repeat(4,1fr);padding-left:0}.tl:before,.tl:after{left:23px;right:23px;top:22px;bottom:auto;width:auto;height:3px}.tl:after{transform:scaleX(0);transform-origin:left}.tl li{flex-direction:column}.stats{max-width:560px}.cinta-fotos button{width:210px;height:210px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#nieve{display:none}.camion{transform:none}.hero-foto{background:var(--naranja)}}
+.medidas{background:#faf6f0;border:1px solid #eadfce;border-radius:14px;padding:12px 14px;margin:4px 0 10px;font-size:14px}.medidas b{display:block;font-size:13px;letter-spacing:.02em;margin:2px 0 6px}.medidas ul{margin:0 0 10px;padding-left:18px}.medidas dl{margin:0;display:grid;gap:0}.medidas dl div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px dashed #e3d6c3}.medidas dl div:first-child{border-top:0}.medidas dt{color:var(--gris)}.medidas dd{margin:0;font-weight:700;text-align:right}
 </style>
 </head>
 <body>
@@ -639,7 +640,7 @@ footer a{color:#fff}
     <details><summary>¿Realizan envíos?</summary><p>Sí. Realizamos envíos a todo Uruguay. Escribinos con tu localidad para coordinar la entrega.</p></details>
     <details><summary>¿Cómo funciona el envío gratis?</summary><p>Llevando 2 productos o más, el envío es gratis en Montevideo y zona metropolitana, y tiene 50% de descuento al interior. Podés combinar cualquier producto de la tienda.</p></details>
     <details><summary>¿Cómo puedo pagar?</summary><p>Podés pagar hasta en 12 cuotas con Mercado Pago. Consultanos por otras formas de pago disponibles.</p></details>
-    <details><summary>¿Cómo consulto las medidas?</summary><p>En cada producto podés escribirnos directamente por WhatsApp para solicitar medidas y detalles.</p></details>
+    <details><summary>¿Cómo consulto las medidas?</summary><p>Están en cada producto: tocalo y fijate en «📐 Medidas y detalles». Si te queda alguna duda, escribinos por WhatsApp.</p></details>
     <details><summary>¿Los productos tienen disponibilidad inmediata?</summary><p>La disponibilidad puede variar según el producto. Te la confirmamos por WhatsApp antes de que pagues.</p></details>
     <details><summary>¿Hacen muebles a medida?</summary><p>Sí. Contanos qué necesitás por WhatsApp y te pasamos presupuesto.</p></details>
   </div>
@@ -703,6 +704,40 @@ const FIESTAS=new Set(['p0','p1','p7','p16','p15','p14']);
 const DEST=['p1','p0','p16','p20','p15','p7','p22','p26','p3','p4'];
 const esRegalo=p=>!p.combo&&p.p<=3500&&!p.min;
 const COMPLE={comedor:['p2','p11','p21','p13','p23'],living:['p23','p25','p27','p18'],patio:['p17','p24','p11'],oficina:['p4','p18','p25'],orden:['p25','p18','p23'],combo:['p23','p25','p18']};
+/* medidas (copiadas de la web anterior, todas) */
+const MED={
+ p0:{inc:['1 mesa redonda','4 sillas'],m:[['80 cm de diámetro','$11.497'],['100 cm de diámetro','$13.897'],['120 cm de diámetro','$15.697']]},
+ p1:{inc:['1 mesa','4 sillas'],m:[['Mesa · Largo','1,20 m'],['Mesa · Ancho','80 cm'],['Mesa · Alto','75 cm'],['Silla · Alto asiento','44 cm'],['Silla · Ancho','42 cm'],['Silla · Profundidad','44 cm'],['Silla · Alto respaldo','37 cm'],['Silla · Alto total','81 cm']]},
+ p2:{m:[['Material','Plástico'],['Alto asiento','44 cm'],['Ancho','42 cm'],['Profundidad','44 cm'],['Alto respaldo','37 cm'],['Alto total','81 cm']]},
+ p3:{m:[['Largo','120 cm'],['Ancho','60 cm'],['Alto','75 cm']]},
+ p4:{m:[['Alto','150 cm'],['Ancho','60 cm'],['Profundidad','30 cm']]},
+ p5:{m:[['Largo','60 cm'],['Ancho','40 cm'],['Alto','45 cm']]},
+ p6:{m:[['Largo','90 cm'],['Ancho','40 cm'],['Alto','45 cm']]},
+ p7:{m:[['120 × 80 cm','$7.500'],['150 × 80 cm','$8.900']]},
+ p8:{m:[['Medidas','120 × 40 cm × 95 cm de alto'],['Colores','Negro o blanco']]},
+ p9:{m:[['Largo','120 cm'],['Ancho','40 cm'],['Alto','95 cm']]},
+ p10:{m:[['Medidas','1,20 m × 60 cm'],['Estante','Metal desplegado']]},
+ p11:{m:[['1 m de largo','$5.900'],['1,50 m de largo','$6.900']]},
+ p12:{m:[['Largo','120 cm'],['Ancho','40 cm'],['Alto','95 cm'],['Estantes','40 × 40 cm']]},
+ p13:{m:[['Precio','$1.997 cada uno']]},
+ p14:{m:[['Medidas','Consultanos por WhatsApp']]},
+ p15:{m:[['Barra · Largo','120 cm'],['Barra · Ancho','40 cm'],['Barra · Alto','95 cm'],['Banquetas · Alto','75 cm'],['Banquetas · Asiento','25 × 25 cm']]},
+ p16:{m:[['Mesa','150 × 80 cm'],['Bancos','140 × 30 cm']]},
+ p17:{m:[['Largo','1,50 m'],['Profundidad','40 cm'],['Alto','50 cm']]},
+ p18:{m:[['Alto','1,50 m'],['Ancho','30 cm']]},
+ p19:{inc:['2 cajones'],m:[['Largo','1,20 m'],['Alto','60 cm'],['Profundidad','40 cm']]},
+ p20:{m:[['Largo','1,20 m'],['Profundidad','40 cm'],['Alto','60 cm']]},
+ p21:{m:[['Medidas','Consultanos por WhatsApp']]},
+ p22:{m:[['Largo','120 cm'],['Ancho','40 cm'],['Alto','60 cm']]},
+ p23:{m:[['Alto','70 cm'],['Largo','40 cm'],['Ancho','40 cm']]},
+ p24:{m:[['Alto','75 cm'],['Largo','40 cm'],['Ancho','40 cm']]},
+ p25:{m:[['Alto','75 cm'],['Base','25 × 25 cm']]},
+ p26:{m:[['Ancho','1,20 m'],['Alto','1,80 m'],['Profundidad','30 cm']]},
+ p27:{m:[['Diámetro','60 cm'],['Alto','45 cm']]},
+ p28:{inc:['Rack Milano','Mesa ratona chica'],m:[['Rack Milano','120 × 40 cm · 60 cm de alto'],['Mesa ratona chica','60 × 40 cm · 45 cm de alto']]},
+ p29:{inc:['Escritorio','Estantería Nápoles'],m:[['Escritorio','120 × 60 cm · 75 cm de alto'],['Estantería Nápoles','150 cm de alto · 60 cm de ancho · 30 cm de prof.']]}
+};
+const medidasHTML=id=>{const x=MED[id]; if(!x) return ''; return `<div class="medidas">${x.inc?`<b>Incluye</b><ul>${x.inc.map(i=>`<li>${i}</li>`).join('')}</ul>`:''}<b>📐 Medidas y detalles</b><dl>${x.m.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}<div><dt>Materiales</dt><dd>${id==='p2'?'Plástico resistente':'Madera finger de eucalipto + hierro'}</dd></div></dl></div>`;};
 const icoColor={Negro:'#1c1a17',Blanco:'#fff'};
 const tieneOpc=id=>OPC[id]&&OPC[id].some(g=>g.v.length>1);
 
@@ -819,9 +854,9 @@ function abrirFicha(id){
      <div class="cuotas" style="font-size:13.5px">💳 Hasta 12 cuotas con Mercado Pago</div>
      ${p.nota&&!p.min?`<div class="aviso">${p.nota}</div>`:''}
      <p>${p.combo?p.d+'. Son 2 muebles: ya tenés el envío bonificado.':p.d}</p>
+     ${medidasHTML(id)}
      ${(OPC[id]||[]).map(g=>`<div class="grupo"><b>${g.n}</b><div class="opciones">${g.v.map(v=>`<button class="opcion ${fichaOp[g.n]===v?'on':''}" data-g="${g.n}" data-v="${v}">${g.n==='Color'?`<span class="bola" style="background:${icoColor[v]}"></span>`:''}${v}</button>`).join('')}</div></div>`).join('')}
      <div id="f-aviso"></div>
-     ${id==='p0'?'<div class="aviso">Disponible en tres diámetros: te los pasamos por WhatsApp.</div>':''}
      <div class="grupo"><b>Cantidad${p.min?' (mínimo '+p.min+')':''}</b><div class="stepper"><button data-fq="-1" aria-label="Menos">−</button><output id="f-q">${fichaQ}</output><button data-fq="1" aria-label="Más">+</button></div></div>
      <a href="${waURL('Hola! Quiero consultar por: '+p.n+' ('+plata(p.p)+') 🎄')}" target="_blank" rel="noopener" style="font-size:14px;color:var(--gris);font-weight:600;padding-bottom:8px">💬 ¿Dudas con las medidas? Preguntanos por WhatsApp</a>
    </div>`;
