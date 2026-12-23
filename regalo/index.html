@@ -594,6 +594,12 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:60}
 
 <script>
 const WA='59895787602';
+// ---- conexión con el gestor (clientes del QR y reseñas) ----
+const API='https://rustika-gestion.rustika-gestion-servidor.workers.dev/api/';
+const nuevoId=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10)).replace(/[^a-zA-Z0-9_-]/g,'');
+const CID=localStorage.getItem('rustika-cid')||(()=>{const c=nuevoId();localStorage.setItem('rustika-cid',c);return c})();
+const mandar=(ruta,datos)=>fetch(API+ruta,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...datos,web:''})}).then(r=>r.ok).catch(()=>false);
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const q=new URLSearchParams(location.search);
 const F='../';
 const prods=(window.RH&&RH.prods)||[];
@@ -670,8 +676,13 @@ function resumen(){const ids=Object.keys(sel),n=ids.reduce((s,k)=>s+sel[k],0)+(p
 $('#buscar').oninput=elige;elige();
 $('#entrar').onclick=()=>{const g={n:$('#in-nom').value,sel:{...sel},perso:perso?($('#perso-txt').value.trim()||'Hecho a tu medida en nuestro taller.'):'',e:Date.now()};
  localStorage.setItem('rustika-cliente',JSON.stringify(g));fijar(g.n,g.sel,g.perso,g.e);pintar();boom();
+ mandarCliente(g);
  $('#intro').classList.add('fuera');setTimeout(()=>$('#intro').style.display='none',650);scrollTo(0,0)};
 
+function mandarCliente(g){const items=Object.keys(g.sel||{}).map(id=>{const p=prods.find(x=>x.id===id);return p&&{id,n:p.n,cant:g.sel[id]}}).filter(Boolean);
+ mandar('qr-cliente',{cid:CID,nombre:lindo(g.n),codigo:aCodigo(g.n),items,otro:g.perso||'',fecha:new Date(g.e).toISOString(),ig:false}).then(ok=>{if(ok){g.env=1;localStorage.setItem('rustika-cliente',JSON.stringify(g))}})}
+// si quedó guardado en el celu pero no llegó al gestor (sin señal), reintenta
+if(guardado&&guardado.sel&&!guardado.env)mandarCliente(guardado);
 if(q.get('c')){fijar(q.get('c'),{[q.get('p')||'p0']:1},'',q.get('e')?q.get('e')+'T12:00':Date.now());$('#intro').style.display='none'}
 else if(guardado&&guardado.sel){fijar(guardado.n,guardado.sel,guardado.perso,guardado.e);$('#intro').style.display='none'}
 else fijar('Amigo',{p0:1},'',Date.now());
@@ -728,15 +739,18 @@ const abrir=()=>{cajon();$('#velo').classList.add('on');$('#cajon').classList.ad
 $('#abrir').onclick=abrir;$('#velo').onclick=cerrar;$('#cerrar').onclick=cerrar;
 
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
-// ---- reseñas (en la demo se guardan en este celu; en la real, en el gestor) ----
-const BASE=[]; // solo reseñas reales: las que dejan los clientes + sus chats reales de abajo
+// ---- reseñas: van al gestor como pendientes; el muro muestra las aprobadas ----
+let BASE=[]; // solo reseñas reales: las aprobadas por Mauri en el gestor + la propia de este celu
 let estrellas=5;
 const mios=()=>JSON.parse(localStorage.getItem('rustika-resenas')||'[]');
-function muro(){$('#muro').innerHTML=[...mios(),...BASE].map(r=>`<div class="re"><div class="re-top"><span class="av">${r.n[0]}</span><b>${r.n}</b><span class="re-e">${'★'.repeat(r.s)}<i>${'★'.repeat(5-r.s)}</i></span></div><p>${r.t.replace(/</g,'&lt;')}</p></div>`).join('')}
+function muro(){const vistos=new Set();const l=[...mios(),...BASE].filter(r=>{const k=(r.n+'|'+r.t).toLowerCase();if(vistos.has(k))return false;vistos.add(k);return r.n&&r.t});
+ $('#muro').innerHTML=l.map(r=>{const s=Math.max(1,Math.min(5,+r.s||5));return`<div class="re"><div class="re-top"><span class="av">${esc(r.n[0])}</span><b>${esc(r.n)}</b><span class="re-e">${'★'.repeat(s)}<i>${'★'.repeat(5-s)}</i></span></div><p>${esc(r.t)}</p></div>`}).join('')}
+fetch(API+'resenas').then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.resenas)){BASE=d.resenas.map(x=>({n:x.nombre,s:x.estrellas,t:x.texto}));muro()}}).catch(()=>{});
 function pintaEst(){document.querySelectorAll('#est button').forEach((b,i)=>b.classList.toggle('on',i<estrellas))}
 document.querySelectorAll('#est button').forEach((b,i)=>b.onclick=()=>{estrellas=i+1;pintaEst()});
 $('#res-ok').onclick=()=>{const t=$('#res-txt').value.trim();if(t.length<3){toast('✍️ Escribí unas palabras');return}
- const l=mios();l.unshift({n:NOMBRE,s:estrellas,t});localStorage.setItem('rustika-resenas',JSON.stringify(l));$('#res-txt').value='';muro();boom();toast('⭐ ¡Gracias por tu reseña!')};
+ const l=mios();l.unshift({n:NOMBRE,s:estrellas,t});localStorage.setItem('rustika-resenas',JSON.stringify(l));
+ mandar('resenas',{cid:nuevoId(),clienteCid:CID,nombre:NOMBRE,estrellas,texto:t,fecha:new Date().toISOString(),codigo:CODIGO});$('#res-txt').value='';muro();boom();toast('⭐ ¡Gracias por tu reseña!')};
 $('#chats').innerHTML=[1,3,5,7,9,11].map(i=>`<img loading="lazy" src="../clientes/chat-${i}.webp" alt="Chat real de un cliente">`).join('');
 pintaEst();muro();
 // número que sube de 0 a 12 cada vez que aparece en pantalla
