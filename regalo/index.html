@@ -363,6 +363,82 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:60}
 .contador.listo b{animation:golpe .45s cubic-bezier(.2,1.8,.4,1)}
 @keyframes golpe{50%{transform:scale(1.18) rotate(-3deg)}}
 .demo{background:#fff3c4;color:#6b5300;font-size:12px;text-align:center;padding:7px;font-weight:600}
+
+/* ===== capa de movimiento ===== */
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#e8681c,#e0b04f,#d62976);z-index:40;pointer-events:none}
+.mv{opacity:0;translate:0 34px;scale:.97;transition:opacity .7s ease,translate .8s cubic-bezier(.2,1,.3,1),scale .8s cubic-bezier(.2,1,.3,1);transition-delay:var(--dl,0s)}
+.mv.mv-l{translate:-40px 0}.mv.mv-r{translate:40px 0}.mv.mv-p{translate:0 20px;scale:.75}
+.mv.vis{opacity:1;translate:0 0;scale:1}
+/* hero vivo */
+.hero::after{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(232,104,28,.22) 80%,transparent 90%);animation:giraH 9s linear infinite;pointer-events:none}
+@keyframes giraH{to{transform:rotate(1turn)}}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{background:linear-gradient(90deg,#fff 0 40%,#ffd3a8 50%,#fff 60% 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:barre 4.5s ease-in-out infinite}
+@keyframes barre{0%{background-position:100% 0}60%,100%{background-position:-50% 0}}
+.hola{animation:saludito 3s ease-in-out infinite;display:inline-block;transform-origin:0 100%}
+@keyframes saludito{0%,100%{transform:rotate(0)}8%{transform:rotate(-3deg)}16%{transform:rotate(2deg)}24%{transform:rotate(0)}}
+.mueble{animation:flotaS 5s ease-in-out infinite}
+@keyframes flotaS{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.mueble img{animation:kb 9s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.12) rotate(1.5deg)}}
+.marca{animation:latido 2.4s ease-in-out infinite}
+/* caja y voucher */
+.v-top{overflow:hidden}
+.v-top::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);animation:holo 3.2s ease-in-out infinite}
+@keyframes holo{0%{left:-60%}55%,100%{left:130%}}
+.v-big{animation:latido 2s ease-in-out infinite;transform-origin:left center}
+.codigo{background-image:linear-gradient(100deg,var(--naranja-suave) 0 40%,#fff 50%,var(--naranja-suave) 60% 100%);background-size:250% 100%;animation:barre 3.5s ease-in-out infinite}
+.cuenta b{display:inline-block;animation:tic 1s steps(1) infinite}
+@keyframes tic{50%{transform:translateY(-1px)}}
+.doble div{transition:transform .3s}.doble div:active{transform:scale(.95)}
+/* pasaporte */
+.pa-foto img{animation:kb 10s ease-in-out infinite alternate}
+.pa-foto{overflow:hidden}
+.pa-sello.vis{animation:estampa .7s cubic-bezier(.2,1.8,.4,1) both}
+@keyframes estampa{0%{transform:scale(2.4) rotate(-30deg);opacity:0}100%{transform:scale(1) rotate(-12deg);opacity:1}}
+.linea-t::before{transform-origin:0 50%;transform:scaleX(0);transition:transform 1.6s cubic-bezier(.4,0,.2,1) .2s}
+.linea-t.vis::before{transform:scaleX(1)}
+.linea-t div i{transition:transform .5s cubic-bezier(.2,1.8,.4,1)}
+.linea-t:not(.vis) div i{transform:scale(0)}
+.linea-t div:nth-child(2) i{transition-delay:.45s}.linea-t div:nth-child(3) i{transition-delay:.85s}.linea-t div:nth-child(4) i{transition-delay:1.25s}
+.pa-mat div i{display:inline-block;animation:flotaS 3s ease-in-out infinite}
+.pa-mat div:nth-child(2) i{animation-delay:-1s}.pa-mat div:nth-child(3) i{animation-delay:-2s}
+/* cuidados */
+.cu-foto img{animation:kb 11s ease-in-out infinite alternate}
+.cuid.on .cu{animation:entraL .5s cubic-bezier(.2,1,.3,1) both}
+.cuid.on .cu:nth-child(2){animation-delay:.08s}.cuid.on .cu:nth-child(3){animation-delay:.16s}.cuid.on .cu:nth-child(4){animation-delay:.24s}
+@keyframes entraL{from{opacity:0;transform:translateX(-24px)}}
+.tabs button{transition:transform .25s}.tabs button:active{transform:scale(.92)}
+.tit i{animation:flotaS 3.4s ease-in-out infinite}
+/* tienda */
+.prod{transition:transform .3s,box-shadow .3s}
+.prod:active{transform:scale(.97)}
+@media(hover:hover){.prod:hover{transform:translateY(-5px);box-shadow:0 16px 30px rgba(28,26,23,.14)}.prod:hover img{transform:scale(1.07)}}
+.prod img{transition:transform .6s}
+.prod .off{animation:menea 2.6s ease-in-out infinite}
+@keyframes menea{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-8deg) scale(1.1)}90%{transform:rotate(6deg) scale(1.1)}95%{transform:rotate(-3deg)}}
+/* instagram */
+.insta{position:relative;overflow:hidden;background-size:220% 220%;animation:igfondo 7s ease-in-out infinite}
+@keyframes igfondo{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.insta>*{position:relative;z-index:1}
+.insta .cor{position:absolute;bottom:-30px;font-size:22px;z-index:0;animation:corazon linear infinite;pointer-events:none}
+@keyframes corazon{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.9}100%{transform:translateY(-520px) translateX(30px) scale(1.2);opacity:0}}
+.in-logo{display:inline-block;animation:latido 1.8s ease-in-out infinite}
+.pasos li i{animation:latido 2s ease-in-out infinite}
+.pasos li:nth-child(2) i{animation-delay:.3s}.pasos li:nth-child(3) i{animation-delay:.6s}
+.btn-ig{animation:latido 2.2s ease-in-out infinite}
+/* reseñas */
+.est button{transition:transform .25s cubic-bezier(.2,1.8,.4,1)}
+.est button.on{animation:brilla 2.4s ease-in-out infinite}
+.est button:nth-child(2).on{animation-delay:.15s}.est button:nth-child(3).on{animation-delay:.3s}.est button:nth-child(4).on{animation-delay:.45s}.est button:nth-child(5).on{animation-delay:.6s}
+@keyframes brilla{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.25) rotate(12deg)}}
+.chats img{transition:transform .4s}
+/* barra fija */
+.b-wa{position:relative}
+.b-wa::before{content:"";position:absolute;inset:0;border-radius:15px;border:2px solid var(--wa);animation:ondaW 2s ease-out infinite}
+@keyframes ondaW{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.45);opacity:0}}
+.b-carro .n.salta{animation:golpe .5s cubic-bezier(.2,1.8,.4,1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.mv{opacity:1;translate:0 0;scale:1}.linea-t::before{transform:none}.linea-t div i{transform:none!important}}
 </style>
 </head>
 <body>
@@ -758,6 +834,30 @@ function sube(){const el=$('#num12'),c=el.parentNode;c.classList.remove('listo')
  el._t=setInterval(()=>{n++;el.textContent=n;if(n>=12){clearInterval(el._t);c.classList.add('listo');if(navigator.vibrate)navigator.vibrate(30)}},90)}
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)sube();else{clearInterval($('#num12')._t);$('#num12').textContent='0'}}),{threshold:.5}).observe($('.contador'));
 pintar();
+
+// ===== capa de movimiento =====
+(()=>{const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const pg=document.createElement('div');pg.id='prog';document.body.appendChild(pg);
+ addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;pg.style.transform=`scaleX(${h>0?scrollY/h:0})`},{passive:true});
+ if(red||!('IntersectionObserver' in window))return;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+ const marcar=(sel,cls,paso)=>document.querySelectorAll(sel).forEach((el,i)=>{if(el.classList.contains('mv'))return;el.classList.add('mv');if(cls)el.classList.add(cls);el.style.setProperty('--dl',((paso||0)*(i%6)).toFixed(2)+'s');io.observe(el)});
+ const todo=()=>{
+  marcar('main .tit','mv-l');marcar('.regalo-sec>h2,.regalo-sec>p,.caja-btn','',.08);marcar('.pasaporte');marcar('.pa-mat>div','mv-p',.12);
+  marcar('.cu-foto');marcar('.tabs','mv-r');marcar('.filtros','mv-r');marcar('.grid .prod','mv-p',.07);marcar('.insta');marcar('.pasos li','mv-l',.12);
+  marcar('.card.resena');marcar('.muro-t','mv-l');marcar('#muro .re','',.08);marcar('.chats img','mv-p',.08);marcar('footer');
+  document.querySelectorAll('.linea-t,.pa-sello').forEach(el=>io.observe(el));};
+ todo();
+ // lo que se pinta después (tienda, muro) también entra con movimiento
+ ['#grid','#muro'].forEach(s=>{const n=document.querySelector(s);n&&new MutationObserver(todo).observe(n,{childList:true})});
+ // corazones que suben en el bloque de Instagram
+ const ins=document.querySelector('#insta');if(ins){const em=['❤️','🧡','💛','📸','✨','💜'];for(let i=0;i<10;i++){const c=document.createElement('span');c.className='cor';c.textContent=em[i%em.length];c.style.left=(5+Math.random()*90)+'%';c.style.animationDuration=(5+Math.random()*5)+'s';c.style.animationDelay=(-Math.random()*8)+'s';ins.appendChild(c)}}
+ // el número del carrito salta cuando cambia
+ const nn=document.querySelector('#n');if(nn)new MutationObserver(()=>{nn.classList.remove('salta');void nn.offsetWidth;nn.classList.add('salta')}).observe(nn,{childList:true,characterData:true,subtree:true});
+ // las fotos del hero y del pasaporte se mueven apenas al inclinar el celu / mover el mouse
+ const capa=[...document.querySelectorAll('.mueble,.pasaporte')];
+ addEventListener('pointermove',e=>{const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);capa.forEach(c=>c.style.rotate=`${x*2}deg`)},{passive:true});
+})();
 </script>
 </body>
 </html>
