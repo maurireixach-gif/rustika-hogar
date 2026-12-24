@@ -528,7 +528,7 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:60}
     <div class="v-corte"></div>
     <div class="v-body">
       <div class="codigo"><b id="cod">RUSTIKA-BETTY</b><button id="copiar">Copiar</button></div>
-      <div class="vence">⏳ Válido hasta el <b id="vence"></b></div>
+      <div class="vence">⏳ Tenés <b>30 días</b> para usarlo · hasta el <b id="vence"></b></div>
       <div class="cuenta" id="cuenta"></div>
       <div class="doble">
         <div><i>🙋</i><b>Tu amigo</b><span>10% OFF en su primera compra</span></div>
@@ -540,9 +540,9 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:60}
         <summary>📄 Bases y condiciones</summary>
         <ol>
           <li>10% de descuento sobre el precio de lista de los muebles. No aplica al flete.</li>
-          <li>Válido por 3 meses desde la fecha de entrega (hasta el <span class="vence2"></span>).</li>
+          <li>Tenés 30 días para usarlo, contados desde el día que abrís tu regalo (hasta el <span class="vence2"></span>).</li>
           <li>Lo puede usar el cliente o una persona que él elija. Un uso por compra.</li>
-          <li>Si un amigo compra con tu código, vos ganás un nuevo voucher del 10% por 3 meses.</li>
+          <li>Si un amigo compra con tu código, vos ganás un nuevo voucher del 10%, también por 30 días.</li>
           <li>Si subís una foto de tu mueble a tus historias o a tu feed etiquetando a @rustikahogar, tu voucher sube a 12%.</li>
           <li>No acumulable con otras promociones ni combos con precio especial.</li>
           <li>No se canjea por dinero. Se presenta al hacer el pedido por WhatsApp o en la web.</li>
@@ -691,7 +691,7 @@ const aCodigo=n=>'RUSTIKA-'+limpio(n);
 const guardado=JSON.parse(localStorage.getItem('rustika-cliente')||'null');
 let NOMBRE,SEL,PERSO,ENTREGA,CODIGO,VENCE,mio,RESUMEN;
 const PERSONAL=t=>({id:'perso',n:'Mueble personalizado',d:t||'Hecho a tu medida en nuestro taller.',c:'comedor',imgs:[['fotos/mesa-redonda-real.jpg']]});
-function fijar(nom,sel,perso,ent){NOMBRE=lindo(nom);SEL=sel||{};PERSO=perso||'';ENTREGA=new Date(ent);CODIGO=aCodigo(nom);VENCE=new Date(ENTREGA);VENCE.setMonth(VENCE.getMonth()+3);
+function fijar(nom,sel,perso,ent){NOMBRE=lindo(nom);SEL=sel||{};PERSO=perso||'';ENTREGA=new Date(ent);CODIGO=aCodigo(nom);VENCE=new Date(ENTREGA);VENCE.setDate(VENCE.getDate()+30);
  const items=Object.keys(SEL).map(id=>({p:prods.find(x=>x.id===id),q:SEL[id]})).filter(x=>x.p);
  if(PERSO||!items.length&&perso!==undefined&&sel&&sel.__perso)items.unshift({p:PERSONAL(PERSO),q:1});
  if(!items.length)items.push({p:prods[0],q:1});
