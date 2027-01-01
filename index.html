@@ -514,6 +514,38 @@ section .kicker{background:rgba(255,255,255,.75);padding:5px 11px;border-radius:
 @keyframes ondaT{to{transform:scale(2.6);opacity:0}}
 details[open] summary{color:var(--naranja)}
 details[open]>p{animation:entraLl .35s ease}
+
+/* cartel que lleva el camión atrás */
+.camion{left:41%!important;width:min(56%,240px)!important}
+.cola{position:absolute;right:100%;top:18%;display:flex;align-items:center;pointer-events:none}
+.cola i{width:12px;height:2px;background:#6f675d;order:2}
+.cola span{order:1;background:#fff;border:2px solid #e8681c;color:#1c1a17;font:800 9.5px/1.1 Inter;padding:4px 7px;border-radius:8px;white-space:nowrap;box-shadow:0 6px 14px rgba(0,0,0,.18);transform-origin:100% 50%;animation:flamea 1.1s ease-in-out infinite alternate}
+.cola span b{font:900 11px Archivo;color:#e8681c}
+@keyframes flamea{from{transform:skewY(-3deg) rotate(-2deg)}to{transform:skewY(3deg) rotate(2deg)}}
+.escena{cursor:pointer}
+.globo{font-size:15px!important;padding:9px 14px!important}
+/* mapa */
+.mapa-uy{margin-top:14px;background:#fff;border-radius:20px;padding:14px;box-shadow:0 12px 30px rgba(31,122,194,.12)}
+#mapa{width:100%;max-width:420px;display:block;margin:6px auto 0;overflow:visible}
+#mapa .ruta-dac{fill:none;stroke:#1f7ac2;stroke-width:1.6;stroke-dasharray:4 5;opacity:.45;animation:hormiga 1.2s linear infinite}
+@keyframes hormiga{to{stroke-dashoffset:-18}}
+#mapa .depto{cursor:pointer}
+#mapa .toque{fill:transparent}
+#mapa .pto{fill:#1f7ac2;stroke:#fff;stroke-width:2;transition:transform .3s}
+#mapa .es-r .pto{fill:#e8681c;animation:latidoM 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes latidoM{50%{transform:scale(1.35)}}
+#mapa .depto text{font:700 8.5px Inter;fill:#3a342e;pointer-events:none}
+#mapa .depto.llego .pto{fill:#1fae55;transform-box:fill-box;transform-origin:center;animation:llegoM .5s cubic-bezier(.2,1.8,.4,1)}
+@keyframes llegoM{50%{transform:scale(1.8)}}
+#mapa .depto.on .pto{stroke:#1c1a17;stroke-width:3}
+#mapa .depto.on text{font-weight:900;fill:#1c1a17}
+#mapa .movil{pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+.m-info{margin-top:8px;background:#e4f1fb;border-radius:14px;padding:11px 13px;display:grid;gap:2px;font-size:14px}
+.m-info b{font-family:Archivo;font-size:15px}
+.m-info.pop{animation:entraLl .4s cubic-bezier(.2,1.4,.4,1)}
+.m-ley{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px;font-weight:700;color:#3a342e}
+.m-ley i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.p-r{background:#e8681c}.p-d{background:#1f7ac2}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#nieve{display:none}.camion{transform:none}.hero-foto{background:var(--naranja)}}
 .medidas{background:#faf6f0;border:1px solid #eadfce;border-radius:14px;padding:12px 14px;margin:4px 0 10px;font-size:14px}.medidas b{display:block;font-size:13px;letter-spacing:.02em;margin:2px 0 6px}.medidas ul{margin:0 0 10px;padding-left:18px}.medidas dl{margin:0;display:grid;gap:0}.medidas dl div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px dashed #e3d6c3}.medidas dl div:first-child{border-top:0}.medidas dt{color:var(--gris)}.medidas dd{margin:0;font-weight:700;text-align:right}
 </style>
@@ -619,7 +651,7 @@ details[open]>p{animation:entraLl .35s ease}
       <div class="capa" id="capa2" style="bottom:46px;height:70px;animation-duration:34s"></div>
       <div class="capa" id="capa3" style="bottom:46px;height:80px;animation-duration:14s"></div>
       <div class="ruta-asfalto"></div>
-      <div class="camion" id="camion"><div class="carga-h" id="carga-h"></div><span class="humo"></span><span class="humo"></span><span class="humo"></span></div>
+      <div class="camion" id="camion"><div class="cola" aria-hidden="true"><i></i><span>A todos los<br><b>departamentos</b></span></div><div class="carga-h" id="carga-h"></div><span class="humo"></span><span class="humo"></span><span class="humo"></span></div>
       <span class="tocame">👆 Tocá el camión</span>
       <span class="globo" id="globo"></span>
     </div>
@@ -627,6 +659,12 @@ details[open]>p{animation:entraLl .35s ease}
       <div class="m-fila"><b>1 · Cargalo</b><small><span id="n-carga">0</span>/4 muebles</small></div>
       <div class="cargar" id="cargar"><button data-em="🪑" data-n="Sillas">🪑<span>Sillas</span></button><button data-em="🍽️" data-n="Mesa">🍽️<span>Mesa</span></button><button data-em="📺" data-n="Rack">📺<span>Rack</span></button><button data-em="📚" data-n="Estantería">📚<span>Estante</span></button><button data-em="🪴" data-n="Macetero">🪴<span>Macetero</span></button></div>
       <button class="btn btn-nar btn-bloque" id="arrancar">🚚 ¡Que arranque!</button>
+    </div>
+    <div class="mapa-uy">
+      <div class="m-fila"><b>🗺️ Así llegamos a todo Uruguay</b><small>Tocá un departamento</small></div>
+      <svg id="mapa" viewBox="0 0 300 330" role="img" aria-label="Mapa de Uruguay con los envíos de Rustika Hogar"></svg>
+      <div class="m-info" id="m-info"><b>👆 Tocá un departamento</b><span>y te decimos cómo te llega.</span></div>
+      <div class="m-ley"><span><i class="p-r"></i>Camioncito Rustika: Montevideo y Canelones</span><span><i class="p-d"></i>Agencia DAC: el resto del país</span></div>
     </div>
     <div class="stats">
       <div class="stat"><b data-cuenta="12">0</b><span>cuotas con Mercado Pago</span></div>
@@ -1023,17 +1061,16 @@ $('#camion').insertAdjacentHTML('beforeend',`<svg viewBox="0 0 300 130" aria-hid
 let ctxA=null;
 function bocina(){try{ctxA=ctxA||new (window.AudioContext||window.webkitAudioContext)();const t=ctxA.currentTime;[0,.22].forEach(d=>{const o=ctxA.createOscillator(),g=ctxA.createGain();o.type='square';o.frequency.value=420;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.07,t+d+.02);g.gain.linearRampToValueAtTime(0,t+d+.17);o.connect(g).connect(ctxA.destination);o.start(t+d);o.stop(t+d+.18)})}catch(e){} if(navigator.vibrate)navigator.vibrate([40,60,40]);}
 function globo(t){const g=$('#globo');g.textContent=t;g.classList.remove('on');void g.offsetWidth;g.classList.add('on');}
-$('#camion').addEventListener('click',e=>{e.stopPropagation();bocina();globo('¡Bip bip! 👋');const c=$('#camion');c.classList.remove('salto');void c.offsetWidth;c.classList.add('salto');});
+function viaje(){const c=$('#camion'); if(c.classList.contains('sale')) return; bocina(); globo('¡Bip bip! 🚚💨'); c.classList.add('sale');
+ c.addEventListener('animationend',function fin(e){ if(e.animationName!=='sale') return; c.removeEventListener('animationend',fin); c.classList.remove('sale'); setTimeout(()=>globo('¡Volvió! 👋'),900); });}
+$('#escena').addEventListener('click',viaje);
 const cargados=[];
 $('#cargar').addEventListener('click',e=>{const b=e.target.closest('[data-em]');if(!b)return;
  if(cargados.length>=4)cargados.shift(); cargados.push(b.dataset.em);
  $('#carga-h').innerHTML=cargados.map(em=>`<span class="cae">${em}</span>`).join('');
  b.classList.remove('pum');void b.offsetWidth;b.classList.add('pum');
  globo(b.dataset.n+' arriba ✅'); $('#n-carga').textContent=cargados.length;});
-$('#arrancar').addEventListener('click',()=>{
- const c=$('#camion'); if(c.classList.contains('sale')) return; bocina(); c.classList.add('sale'); globo('¡Bip bip! 🚚');
- c.addEventListener('animationend',function fin(e){ if(e.animationName!=='sale') return; c.removeEventListener('animationend',fin); c.classList.remove('sale'); globo('¡Volvió! 👋'); });
-});
+$('#arrancar').addEventListener('click',viaje);
 /* clientes: mensajes reales */
 const CLI=[
  {n:'Meliza',d:'Barra desayunadora',f:['clientes/chat-6.webp'],m:'clientes/mini-6.webp',q:'Muy lindo trabajo. Volveré a comprar.',p:'p8'},
@@ -1116,6 +1153,33 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.filt
  const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),o=document.createElement('span');o.className='onda-t';
  o.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
  if(getComputedStyle(b).position==='static')b.style.position='relative';b.style.overflow='hidden';b.appendChild(o);setTimeout(()=>o.parentNode&&o.parentNode.removeChild(o),600);});
+
+/* mapa: el camioncito en Montevideo y Canelones, DAC al resto */
+(()=>{const svg=$('#mapa'); if(!svg) return;
+ const P=(lo,la)=>[((lo+58.6)*0.85*62).toFixed(1),((-30.0-la)*62+8).toFixed(1)];
+ const borde=[[-57.6,-30.2],[-57.1,-30.1],[-56.8,-30.1],[-56.0,-30.75],[-55.6,-30.85],[-55.2,-31.2],[-54.6,-31.45],[-54.1,-31.9],[-53.4,-32.55],[-53.2,-32.9],[-53.5,-33.3],[-53.4,-33.75],[-53.55,-34.05],[-54.15,-34.65],[-54.95,-34.97],[-55.6,-34.8],[-56.2,-34.92],[-56.9,-34.5],[-57.85,-34.47],[-58.3,-34.0],[-58.42,-33.6],[-58.33,-33.1],[-58.1,-32.35],[-57.97,-31.4],[-57.75,-30.7]];
+ const D=[['Montevideo',-56.19,-34.9,1],['Canelones',-56.0,-34.6,1],['San José',-56.71,-34.34],['Colonia',-57.6,-34.3],['Soriano',-57.9,-33.4],['Río Negro',-57.6,-32.75],['Paysandú',-57.5,-32.1],['Salto',-57.4,-31.35],['Artigas',-56.9,-30.6],['Rivera',-55.6,-31.2],['Tacuarembó',-56.0,-31.9],['Durazno',-56.3,-33.05],['Flores',-56.9,-33.6],['Florida',-55.95,-33.9],['Lavalleja',-55.2,-34.0],['Maldonado',-54.9,-34.7],['Rocha',-54.0,-34.1],['Treinta y Tres',-54.5,-33.15],['Cerro Largo',-54.3,-32.35]];
+ const mv=P(D[0][1],D[0][2]);
+ let h=`<defs><filter id="sombra"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1f7ac2" flood-opacity=".25"/></filter></defs>`;
+ h+=`<path d="M${borde.map(b=>P(b[0],b[1]).join(' ')).join('L')}Z" fill="#fff" stroke="#1f7ac2" stroke-width="2.2" stroke-linejoin="round" filter="url(#sombra)"/>`;
+ D.forEach((d,k)=>{if(d[3])return;const p=P(d[1],d[2]);h+=`<path class="ruta-dac" d="M${mv.join(' ')}L${p.join(' ')}" style="--k:${k}"/>`});
+ D.forEach((d,k)=>{const p=P(d[1],d[2]);h+=`<g class="depto ${d[3]?'es-r':'es-d'}" data-k="${k}" transform="translate(${p.join(',')})"><circle r="11" class="toque"/><circle r="${d[3]?7:5.5}" class="pto"/><text x="${d[0]==='Canelones'?10:0}" y="${d[0]==='Canelones'?3:d[0]==='San José'?-9:16}" text-anchor="${d[0]==='Canelones'?'start':'middle'}">${d[0]}</text></g>`});
+ h+=`<g id="cami-r" class="movil"><rect x="-13" y="-8" width="26" height="15" rx="4" fill="#e8681c"/><text y="3.5" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="900">🚚</text></g>`;
+ h+=`<g id="cami-d" class="movil"><rect x="-15" y="-8" width="30" height="15" rx="4" fill="#1f7ac2"/><text y="3.5" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="900" font-family="Archivo,Arial">DAC</text></g>`;
+ svg.innerHTML=h;
+ const info=$('#m-info');
+ const decir=k=>{const d=D[k];$$('#mapa .depto').forEach(g=>g.classList.toggle('on',+g.dataset.k===k));
+  info.innerHTML=d[3]?`<b>🚚 ${d[0]}: te lo llevamos nosotros</b><span>En nuestro camioncito. Llevando 2 muebles, el envío es <b>gratis</b>.</span>`:`<b>📦 ${d[0]}: por agencia DAC</b><span>Te lo mandamos por DAC. Llevando 2 muebles, tenés <b>50% off</b> en el envío.</span>`;
+  info.classList.remove('pop');void info.offsetWidth;info.classList.add('pop');};
+ svg.addEventListener('click',e=>{const g=e.target.closest('.depto');if(g)decir(+g.dataset.k)});
+ // los dos vehículos se mueven solos
+ const cr=$('#cami-r'), cd=$('#cami-d'), cn=P(D[1][1],D[1][2]);
+ const mover=(el,a,b,ms)=>new Promise(r=>{const t0=performance.now();(function f(t){const x=Math.min(1,(t-t0)/ms),e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;el.setAttribute('transform',`translate(${(+a[0]+(b[0]-a[0])*e).toFixed(1)},${(+a[1]+(b[1]-a[1])*e).toFixed(1)})`);x<1?requestAnimationFrame(f):r()})(t0)});
+ const espera=ms=>new Promise(r=>setTimeout(r,ms));
+ (async()=>{while(true){await mover(cr,mv,cn,1600);await espera(500);await mover(cr,cn,mv,1600);await espera(500)}})();
+ const otros=D.map((d,k)=>k).filter(k=>!D[k][3]);
+ (async()=>{let i=0;while(true){const k=otros[i%otros.length],p=P(D[k][1],D[k][2]);await mover(cd,mv,p,1700);const g=svg.querySelector(`.depto[data-k="${k}"]`);g.classList.add('llego');await espera(450);await mover(cd,p,mv,900);i++;if(i%otros.length===0){await espera(600);$$('#mapa .depto.llego').forEach(x=>x.classList.remove('llego'))}}})();
+})();
 })();
 </script>
 </body>
