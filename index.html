@@ -546,6 +546,17 @@ details[open]>p{animation:entraLl .35s ease}
 .m-ley{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px;font-weight:700;color:#3a342e}
 .m-ley i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .p-r{background:#e8681c}.p-d{background:#1f7ac2}
+
+/* contadores que cargan */
+.stat{cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,box-shadow .3s}
+.stat:active{transform:scale(.95)}
+.stat b.tic{animation:ticN .22s ease-out}
+@keyframes ticN{from{transform:translateY(-6px) scale(1.15);opacity:.6}}
+.barra-n{display:block;height:5px;background:#e4f1fb;border-radius:9px;margin:8px 10px 0;overflow:hidden}
+.barra-n i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1f7ac2,#e8681c);border-radius:9px}
+.stat.listo{box-shadow:0 0 0 2px #e8681c inset}
+.stat.listo b{animation:golpeN .45s cubic-bezier(.2,1.8,.4,1)}
+@keyframes golpeN{50%{transform:scale(1.3)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#nieve{display:none}.camion{transform:none}.hero-foto{background:var(--naranja)}}
 .medidas{background:#faf6f0;border:1px solid #eadfce;border-radius:14px;padding:12px 14px;margin:4px 0 10px;font-size:14px}.medidas b{display:block;font-size:13px;letter-spacing:.02em;margin:2px 0 6px}.medidas ul{margin:0 0 10px;padding-left:18px}.medidas dl{margin:0;display:grid;gap:0}.medidas dl div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px dashed #e3d6c3}.medidas dl div:first-child{border-top:0}.medidas dt{color:var(--gris)}.medidas dd{margin:0;font-weight:700;text-align:right}
 </style>
@@ -667,9 +678,9 @@ details[open]>p{animation:entraLl .35s ease}
       <div class="m-ley"><span><i class="p-r"></i>Camioncito Rustika: Montevideo y Canelones</span><span><i class="p-d"></i>Agencia DAC: el resto del país</span></div>
     </div>
     <div class="stats">
-      <div class="stat"><b data-cuenta="12">0</b><span>cuotas con Mercado Pago</span></div>
-      <div class="stat"><b data-cuenta="19">0</b><span>departamentos a los que llegamos</span></div>
-      <div class="stat"><b data-cuenta="2">0</b><span>muebles y el envío va por nosotros</span></div>
+      <div class="stat"><b data-num="12">0</b><i class="barra-n"><i></i></i><span>cuotas con Mercado Pago</span></div>
+      <div class="stat"><b data-num="19">0</b><i class="barra-n"><i></i></i><span>departamentos a los que llegamos</span></div>
+      <div class="stat"><b data-num="2">0</b><i class="barra-n"><i></i></i><span>muebles y el envío va por nosotros</span></div>
     </div>
     <ol class="tl" id="tl">
       <li><span class="bola-t">🛒</span><div><b>Elegís tus muebles</b><p>En la web, con el color y la medida que quieras.</p></div></li>
@@ -1133,7 +1144,7 @@ if(!quieto&&'IntersectionObserver' in window){
   const ioE=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('vis',e.isIntersecting)),{threshold:.2}); ioE.observe($('#escena'));
   let pend=false; const prog=$('#progreso');
   addEventListener('scroll',()=>{ if(pend) return; pend=true; requestAnimationFrame(()=>{ const h=document.documentElement.scrollHeight-innerHeight; prog.style.transform='scaleX('+(h>0?scrollY/h:0)+')'; pend=false; }); },{passive:true});
-} else { $$('[data-cuenta]').forEach(n=>n.textContent=n.dataset.cuenta); $('#escena').classList.add('vis'); $('#tl').classList.add('vis'); }
+} else { $$('[data-num]').forEach(n=>n.textContent=n.dataset.num); $('#escena').classList.add('vis'); $('#tl').classList.add('vis'); }
 
 pintar();
 
@@ -1179,6 +1190,21 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.filt
  (async()=>{while(true){await mover(cr,mv,cn,1600);await espera(500);await mover(cr,cn,mv,1600);await espera(500)}})();
  const otros=D.map((d,k)=>k).filter(k=>!D[k][3]);
  (async()=>{let i=0;while(true){const k=otros[i%otros.length],p=P(D[k][1],D[k][2]);await mover(cd,mv,p,1700);const g=svg.querySelector(`.depto[data-k="${k}"]`);g.classList.add('llego');await espera(450);await mover(cd,p,mv,900);i++;if(i%otros.length===0){await espera(600);$$('#mapa .depto.llego').forEach(x=>x.classList.remove('llego'))}}})();
+})();
+
+/* contadores: cada vez que aparecen, cargan de 0 hasta el número */
+(()=>{const st=$('.stats'); if(!st) return;
+ const contar=b=>{const fin=+b.dataset.num, dur=fin<=3?1300:1900, t0=performance.now(), box=b.closest('.stat'), bar=box.querySelector('.barra-n i');
+  box.classList.toggle('listo',false); cancelAnimationFrame(b._r); b.textContent='0';
+  (function paso(t){const k=Math.min(1,(t-t0)/dur), nv=k>=1?fin:Math.min(fin,Math.floor(fin*(1-Math.pow(1-k,2))*1.0001));
+   if(b.textContent!=String(nv)){b.textContent=nv; b.classList.toggle('tic',false); void b.offsetWidth; b.classList.toggle('tic',true);}
+   bar.style.width=(k*100)+'%';
+   if(k<1) b._r=requestAnimationFrame(paso); else box.classList.toggle('listo',true);})(t0);};
+ const nums=()=>$$('.stats [data-num]');
+ const todos=()=>nums().forEach((b,i)=>setTimeout(()=>contar(b),i*250));
+ const reset=()=>nums().forEach(b=>{b.textContent='0'; const x=b.closest('.stat'); x.querySelector('.barra-n i').style.width='0%'; x.classList.toggle('listo',false);});
+ new IntersectionObserver(es=>es.forEach(e=>{ e.isIntersecting ? todos() : reset(); }),{threshold:.6}).observe(st);
+ st.addEventListener('click',e=>{const x=e.target.closest('.stat'); if(x) contar(x.querySelector('[data-num]'));});
 })();
 })();
 </script>
