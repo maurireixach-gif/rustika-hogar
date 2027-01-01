@@ -460,6 +460,60 @@ footer a{color:#fff}
 .wa-flota:before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:onda 2.2s ease-out infinite}
 @keyframes onda{to{transform:scale(1.6);opacity:0}}
 @media (min-width:760px){.escena{height:300px}.tl{grid-template-columns:repeat(4,1fr);padding-left:0}.tl:before,.tl:after{left:23px;right:23px;top:22px;bottom:auto;width:auto;height:3px}.tl:after{transform:scaleX(0);transform-origin:left}.tl li{flex-direction:column}.stats{max-width:560px}.cinta-fotos button{width:210px;height:210px}}
+
+/* ===== enero: secciones con color propio + interacción ===== */
+.secs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 12px 8px}
+.secs::-webkit-scrollbar{display:none}
+.secs a{flex:none;text-decoration:none;color:var(--carbon);font-weight:800;font-size:12.5px;padding:7px 12px;border-radius:99px;background:var(--crema);border:1.5px solid transparent;transition:background .25s,color .25s,transform .2s}
+.secs a:active{transform:scale(.93)}
+.secs a.on{background:var(--carbon);color:#fff}
+.secs a[data-s="tienda"].on{background:#e8681c}.secs a[data-s="combos-sec"].on{background:#7a4bd1}.secs a[data-s="clientes"].on{background:#1fae55}.secs a[data-s="viaje"].on{background:#1f7ac2}.secs a[data-s="dudas"].on{background:#1c1a17}
+.suben{display:inline-block;margin:0 0 12px;background:#ffd27a;color:#1c1a17;font-size:13.5px;font-weight:600;padding:8px 12px;border-radius:12px;box-shadow:0 8px 22px rgba(255,210,122,.25);animation:latidoS 2.4s ease-in-out infinite}
+@keyframes latidoS{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.sec-tienda{background:#fff7ef}
+.sec-tienda .kicker{color:#e8681c}
+.sec-tienda .herr{background:#fff7ef}
+.sec-combos{background:linear-gradient(180deg,#efe8ff,#f7f3ff);border-top:4px solid #7a4bd1}
+.sec-combos .kicker{color:#7a4bd1}
+.clientes{background:linear-gradient(180deg,#e6f6ec,#f3fbf6)!important;border-top:4px solid #1fae55}
+.clientes .kicker{color:#168a42}
+.viaje{background:linear-gradient(180deg,#e4f1fb,#f2f8fd)!important;border-top:4px solid #1f7ac2}
+.viaje .kicker{color:#1f7ac2}
+.sec-dudas{background:#fffdf9;border-top:4px solid #1c1a17}
+.sec-dudas .kicker{color:#1c1a17}
+section .kicker{background:rgba(255,255,255,.75);padding:5px 11px;border-radius:99px;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+.camion{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.camion.salto svg{animation:saltoC .5s cubic-bezier(.2,1.8,.4,1)}
+@keyframes saltoC{30%{transform:translateY(-14px) rotate(-2deg)}60%{transform:translateY(0) rotate(1deg)}}
+.carga-h{position:absolute;left:4%;width:58%;top:6%;height:40%;display:flex;align-items:flex-end;justify-content:space-around;z-index:1;pointer-events:none}.carga-h span{font-size:clamp(22px,7vw,32px);line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.camion{position:absolute}
+.cae{animation:cae .55s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes cae{from{transform:translateY(-60px);opacity:0}}
+.globo{position:absolute;top:12px;right:12px;background:#fff;color:#1c1a17;font-weight:800;font-size:13px;padding:7px 12px;border-radius:14px 14px 4px 14px;box-shadow:0 8px 20px rgba(0,0,0,.15);opacity:0;pointer-events:none}
+.globo.on{animation:globo 2.2s ease forwards}
+@keyframes globo{0%{opacity:0;transform:translateY(-6px) scale(.8)}12%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
+.mando{margin-top:12px;background:#fff;border-radius:20px;padding:14px;box-shadow:0 12px 30px rgba(31,122,194,.12);display:grid;gap:10px}
+.m-fila{display:flex;justify-content:space-between;align-items:baseline}
+.m-fila b{font-family:Archivo;font-size:15px}
+.m-fila small{color:var(--gris);font-weight:700}
+.cargar{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.cargar button{background:#e4f1fb;border-radius:14px;padding:9px 2px 7px;font-size:24px;display:grid;gap:2px;justify-items:center;transition:transform .2s}
+.cargar button span{font-size:10.5px;font-weight:800;color:#1f5f93}
+.cargar button:active{transform:scale(.9)}
+.cargar button.pum{animation:golpeB .45s cubic-bezier(.2,1.8,.4,1)}
+@keyframes golpeB{40%{transform:scale(1.15)}}
+.ir-a{display:flex;gap:8px}
+.ir-a select{flex:1;min-width:0;border:2px solid #cfe3f3;border-radius:14px;padding:10px;font:600 14px Inter;background:#fff}
+.ir-a .btn{flex:none;padding:10px 14px}
+.llegada{display:none;background:linear-gradient(135deg,#1f7ac2,#155d96);color:#fff;border-radius:16px;padding:14px;gap:6px}
+.llegada.on{display:grid;animation:entraLl .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes entraLl{from{transform:scale(.9);opacity:0}}
+.llegada b{font-family:Archivo;font-size:17px}.llegada span{font-size:14px;opacity:.95}
+.llegada .btn{background:#fff;color:#1c1a17;justify-self:start;margin-top:4px}
+.onda-t{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:ondaT .55s ease-out forwards;pointer-events:none}
+@keyframes ondaT{to{transform:scale(2.6);opacity:0}}
+details[open] summary{color:var(--naranja)}
+details[open]>p{animation:entraLl .35s ease}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#nieve{display:none}.camion{transform:none}.hero-foto{background:var(--naranja)}}
 .medidas{background:#faf6f0;border:1px solid #eadfce;border-radius:14px;padding:12px 14px;margin:4px 0 10px;font-size:14px}.medidas b{display:block;font-size:13px;letter-spacing:.02em;margin:2px 0 6px}.medidas ul{margin:0 0 10px;padding-left:18px}.medidas dl{margin:0;display:grid;gap:0}.medidas dl div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px dashed #e3d6c3}.medidas dl div:first-child{border-top:0}.medidas dt{color:var(--gris)}.medidas dd{margin:0;font-weight:700;text-align:right}
 </style>
@@ -476,15 +530,17 @@ footer a{color:#fff}
     <button class="icono-btn" id="ir-buscar" aria-label="Buscar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
     <button class="icono-btn" id="abrir-carro" aria-label="Ver carrito"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17.5" cy="20.5" r="1.3"/></svg><em id="carro-n">0</em></button>
   </div>
-  <div class="cuenta" role="status"><span>🔥 Ofertas de enero: terminan en</span><span class="num"><span id="cd-d">0d</span><span id="cd-h">00h</span><span id="cd-m">00m</span><span id="cd-s">00s</span></span></div>
+  <nav class="secs" id="secs" aria-label="Secciones"><a href="#tienda" data-s="tienda">🛒 Tienda</a><a href="#combos-sec" data-s="combos-sec">💸 Combos</a><a href="#clientes" data-s="clientes">💬 Clientes</a><a href="#viaje" data-s="viaje">🚚 Envíos</a><a href="#dudas" data-s="dudas">❓ Dudas</a></nav>
+  <div class="cuenta" role="status"><span>⚠️ En febrero suben · quedan</span><span class="num"><span id="cd-d">0d</span><span id="cd-h">00h</span><span id="cd-m">00m</span><span id="cd-s">00s</span></span></div>
 </header>
 
 <section class="hero" aria-label="Ofertas de enero">
   <div class="wrap">
     <div>
       <span class="etiqueta entra" style="--d:.05s">🔥 Ofertas de enero · Hecho a mano en Uruguay</span>
+      <div class="suben entra" style="--d:.6s">⚠️ <b>Aprovechá los precios de enero:</b> en febrero suben.</div>
       <h1>Arrancá el año con <em>muebles que duran</em> toda la vida</h1>
-      <p class="sub entra" style="--d:.9s">Hierro y madera. Mesas, sillas, racks y más para que la casa esté lista para recibir a la familia.</p>
+      <p class="sub entra" style="--d:.9s">Hierro y madera. Mesas, sillas, racks y más, hechos a mano en nuestro taller.</p>
       <div class="oferta-box entra" style="--d:1.05s">
         <div><b>Envío gratis</b><span>Montevideo y zona metro</span></div>
         <div><b>50% off envío</b><span>Al interior del país</span></div>
@@ -492,7 +548,7 @@ footer a{color:#fff}
       </div>
       <div class="acciones entra" style="--d:1.2s">
         <a class="btn btn-nar" href="#tienda">Ver la tienda →</a>
-        <a class="btn btn-borde" href="#armar" style="color:#fff">🍽️ Armá tu mesa</a>
+        <a class="btn btn-borde" href="#combos-sec" style="color:#fff">💸 Ver combos</a>
       </div>
       <div class="sellos entra" style="--d:1.35s"><span>💳 Hasta 12 cuotas</span><span>🚚 Envíos a todo Uruguay</span><span>📐 También a medida</span></div>
     </div>
@@ -510,6 +566,37 @@ footer a{color:#fff}
   </div></div>
 </div>
 
+
+
+
+
+
+<section class="sec-tienda" id="tienda">
+  <div class="wrap">
+    <div class="kicker">🛒 Tienda</div>
+    <h2 class="sec-tit">Todos los muebles</h2>
+    <p class="sec-sub">Agregá al carrito, elegí color y medida, y mandanos el pedido por WhatsApp con el total.</p>
+    <div class="herr">
+      <label class="buscar">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Buscar: mesa, rack, banco…" autocomplete="off" aria-label="Buscar muebles">
+        <select id="orden" aria-label="Ordenar"><option value="dest">Destacados</option><option value="men">Menor precio</option><option value="may">Mayor precio</option></select>
+      </label>
+      <div class="filtros" id="filtros"></div>
+    </div>
+    <div class="resultado" id="resultado"></div>
+    <div class="grilla" id="grilla"></div>
+  </div>
+</section>
+
+<section class="sec-combos" id="combos-sec">
+  <div class="wrap">
+    <div class="kicker">💸 Ahorrá más</div>
+    <h2 class="sec-tit">Combos armados</h2>
+    <p class="sec-sub">Cada combo son 2 muebles: con uno solo ya tenés el envío bonificado.</p>
+    <div class="combos" id="combos"></div>
+  </div>
+</section>
 
 <section class="clientes" id="clientes">
   <div class="wrap">
@@ -534,8 +621,16 @@ footer a{color:#fff}
       <div class="capa" id="capa3" style="bottom:46px;height:80px;animation-duration:14s"></div>
       <div class="carteles" id="carteles"></div>
       <div class="ruta-asfalto"></div>
-      <div class="camion" id="camion"><span class="humo"></span><span class="humo"></span><span class="humo"></span></div>
+      <div class="camion" id="camion"><div class="carga-h" id="carga-h"></div><span class="humo"></span><span class="humo"></span><span class="humo"></span></div>
       <span class="tocame">👆 Tocá el camión</span>
+      <span class="globo" id="globo"></span>
+    </div>
+    <div class="mando">
+      <div class="m-fila"><b>1 · Cargalo</b><small><span id="n-carga">0</span>/4 muebles</small></div>
+      <div class="cargar" id="cargar"><button data-em="🪑" data-n="Sillas">🪑<span>Sillas</span></button><button data-em="🍽️" data-n="Mesa">🍽️<span>Mesa</span></button><button data-em="📺" data-n="Rack">📺<span>Rack</span></button><button data-em="📚" data-n="Estantería">📚<span>Estante</span></button><button data-em="🪴" data-n="Macetero">🪴<span>Macetero</span></button></div>
+      <div class="m-fila"><b>2 · ¿A dónde lo llevamos?</b></div>
+      <div class="ir-a"><select id="depto" aria-label="Departamento"></select><button class="btn btn-nar" id="arrancar">🚚 ¡Arrancar!</button></div>
+      <div class="llegada" id="llegada"></div>
     </div>
     <div class="stats">
       <div class="stat"><b data-cuenta="12">0</b><span>cuotas con Mercado Pago</span></div>
@@ -551,86 +646,10 @@ footer a{color:#fff}
   </div>
 </section>
 
-<section style="padding-bottom:10px">
-  <div class="wrap">
-    <div class="kicker">🏠 Comprá por ambiente</div>
-    <h2 class="sec-tit">¿Qué parte de la casa renovás?</h2>
-    <div class="cats" id="cats" style="margin-top:16px"></div>
-  </div>
-</section>
 
-<section class="armar" id="armar">
-  <div class="wrap">
-    <div class="kicker">🍽️ Para tu comedor</div>
-    <h2 class="sec-tit">Armá tu mesa</h2>
-    <p class="sec-sub">Elegí la mesa, sumá sillas o bancos y mirá el total al instante. Después lo pasás al carrito con un toque.</p>
-    <div class="paso"><span>1</span> Elegí tu mesa <small>deslizá →</small></div>
-    <div class="fila-h" id="mesas"></div>
-    <div class="paso"><span>2</span> Sumá asientos y extras</div>
-    <div class="extras" id="extras"></div>
-    <div class="total-armar">
-      <div><div class="det">Tu mesa</div><div class="monto" id="armar-total">$0</div><div class="det" id="armar-det">Elegí una mesa para empezar</div></div>
-      <button class="btn" id="armar-agregar">🛒 Pasar todo al carrito</button>
-    </div>
-  </div>
-</section>
 
-<section id="tienda">
-  <div class="wrap">
-    <div class="kicker">🛒 Tienda</div>
-    <h2 class="sec-tit">Todos los muebles</h2>
-    <p class="sec-sub">Agregá al carrito, elegí color y medida, y mandanos el pedido por WhatsApp con el total.</p>
-    <div class="herr">
-      <label class="buscar">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Buscar: mesa, rack, banco…" autocomplete="off" aria-label="Buscar muebles">
-        <select id="orden" aria-label="Ordenar"><option value="dest">Destacados</option><option value="men">Menor precio</option><option value="may">Mayor precio</option></select>
-      </label>
-      <div class="filtros" id="filtros"></div>
-    </div>
-    <div class="resultado" id="resultado"></div>
-    <div class="grilla" id="grilla"></div>
-  </div>
-</section>
 
-<section style="background:var(--papel);border-top:1px solid var(--linea)">
-  <div class="wrap">
-    <div class="kicker">💸 Ahorrá más</div>
-    <h2 class="sec-tit">Combos armados</h2>
-    <p class="sec-sub">Cada combo son 2 muebles: con uno solo ya tenés el envío bonificado.</p>
-    <div class="combos" id="combos"></div>
-  </div>
-</section>
-
-<section class="regalos" id="regalos">
-  <div class="wrap">
-    <div class="kicker">💸 Chiquitos y al toque</div>
-    <h2 class="sec-tit">Muebles por menos de $3.500</h2>
-    <p class="sec-sub">Para sumarle un detalle a tu casa o darte un gusto.</p>
-    <div class="fila-h" id="fila-regalos"></div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="kicker">✨ En 2 toques</div>
-    <h2 class="sec-tit">¿No sabés qué elegir?</h2>
-    <p class="sec-sub">Respondé 2 preguntas y te mostramos los ideales para vos.</p>
-    <div class="tarjeta-quiz" id="quiz"></div>
-  </div>
-</section>
-
-<section class="galeria">
-  <div class="wrap">
-    <div class="kicker">📸 Inspiración</div>
-    <h2 class="sec-tit">Así quedan <span class="serif" style="color:var(--naranja2)">en casa</span></h2>
-    <p class="sec-sub">Tocá cualquier foto para ver el mueble.</p>
-  </div>
-  <div class="cinta-fotos" id="gal1"></div>
-  <div class="cinta-fotos rev2" id="gal2"></div>
-</section>
-
-<section style="background:var(--papel);border-top:1px solid var(--linea)">
+<section class="sec-dudas" id="dudas">
   <div class="wrap" style="max-width:720px">
     <div class="kicker">❓ Dudas</div>
     <h2 class="sec-tit" style="margin-bottom:16px">Preguntas frecuentes</h2>
@@ -648,7 +667,7 @@ footer a{color:#fff}
     <span style="font-family:Archivo;font-weight:900;font-size:22px;color:#fff">Rustika Hogar</span>
     <span>Muebles de hierro y madera · Envíos a todo Uruguay · Hasta 12 cuotas con Mercado Pago</span>
     <span><a href="https://www.instagram.com/rustikahogar" target="_blank" rel="noopener">📷 @rustikahogar</a> · <a data-wa="Hola, vengo de la web de Rustika Hogar" href="#" target="_blank" rel="noopener">💬 WhatsApp</a></span>
-    <span style="opacity:.6;font-size:12px">Imágenes ilustrativas. Precios de enero 2027 en pesos uruguayos, sujetos a disponibilidad. © 2027 Rustika Hogar</span>
+    <span style="opacity:.6;font-size:12px">Precios de enero 2027 en pesos uruguayos, sujetos a disponibilidad. © 2027 Rustika Hogar</span>
   </div>
 </footer>
 
@@ -788,7 +807,6 @@ function tarjeta(p,i){
 
 /* categorías y tienda */
 const CATS=[['todos','Todos',''],['comedor','Comedor y cocina','p1'],['living','Living','p20'],['patio','Patio y barbacoa','p16'],['oficina','Oficina','p3'],['orden','Organización','p26'],['combo','Combos','']];
-$('#cats').innerHTML=CATS.slice(1,6).map(c=>{const n=P.filter(p=>p.c===c[0]).length;return `<button class="cat" data-ircat="${c[0]}"><img src="${porId[c[2]].imgs[0][0]}" alt="" loading="lazy"><span>${c[1]}<small>${n} ${n===1?'mueble':'muebles'} →</small></span></button>`}).join('');
 let cat='todos', q='', orden='dest';
 $('#filtros').innerHTML=CATS.map(c=>`<button class="filtro ${c[0]===cat?'on':''}" data-cat="${c[0]}">${c[1]}</button>`).join('');
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
@@ -801,42 +819,10 @@ function pintarGrilla(){
   $('#resultado').textContent=l.length+(l.length===1?' mueble':' muebles')+(q?' para "'+q+'"':'');
 }
 $('#filtros').addEventListener('click',e=>{const b=e.target.closest('[data-cat]'); if(!b) return; cat=b.dataset.cat; $$('.filtro').forEach(f=>f.classList.toggle('on',f===b)); if(q){q='';$('#q').value='';} pintarGrilla();});
-$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-ircat]'); if(!b) return; cat=b.dataset.ircat; $$('.filtro').forEach(f=>f.classList.toggle('on',f.dataset.cat===cat)); pintarGrilla(); $('#tienda').scrollIntoView({behavior:'smooth'});});
 $('#q').addEventListener('input',e=>{q=e.target.value.trim(); pintarGrilla();});
 $('#orden').addEventListener('change',e=>{orden=e.target.value; pintarGrilla();});
 $('#ir-buscar').onclick=()=>{$('#tienda').scrollIntoView({behavior:'smooth'}); setTimeout(()=>$('#q').focus({preventScroll:true}),450);};
 function pintarCombos(){ $('#combos').innerHTML=C.map(c=>{const en=carro.some(x=>x.id===c.id);return `<div class="combo"><img src="${c.imgs[0][0]}" alt="${esc(c.imgs[0][1])}" loading="lazy" data-ver="${c.id}" style="cursor:pointer"><div class="cuerpo"><span class="chip combo" style="position:static;align-self:flex-start">Combo · 2 muebles</span><h3>${c.n.replace('Combo para ','Combo ')}</h3><div style="color:var(--gris);font-size:14px">${c.d}</div><div class="precio">${plata(c.p)}</div><div class="cuotas">🎁 Ya cuenta para el envío bonificado</div><button class="agregar ${en?'ok':''}" data-add="${c.id}" style="margin-top:auto">${en?'✓ En el carrito':'+ Agregar combo'}</button></div></div>`}).join(''); }
-function pintarRegalos(){ $('#fila-regalos').innerHTML=P.filter(esRegalo).sort((a,b)=>a.p-b.p).map(tarjeta).join(''); }
-
-/* armá tu mesa */
-const MESAS=['p1','p0','p7','p16','p15'], EXTRAS=['p2','p21','p13','p11','p17','p23','p24'];
-let mesaSel=null; const ext={};
-$('#mesas').innerHTML=MESAS.map(id=>{const p=porId[id];return `<button class="mesa" data-mesa="${id}"><span class="tilde">✓ Elegida</span><img src="${p.imgs[0][0]}" alt="${esc(p.imgs[0][1])}" loading="lazy"><div><b>${corto(p.n)}</b><span class="pr">${plata(p.p)}</span></div></button>`}).join('');
-$('#extras').innerHTML=EXTRAS.map(id=>{const p=porId[id];return `<div class="extra"><img src="${p.imgs[0][0]}" alt="" loading="lazy"><div class="info"><b>${corto(p.n)}</b><small>${plata(p.p)} c/u${p.min?' · mínimo '+p.min:''}</small></div><div class="stepper"><button data-xm="${id}" aria-label="Menos">−</button><output id="xo-${id}">0</output><button data-xp="${id}" aria-label="Más">+</button></div></div>`}).join('');
-$('#mesas').addEventListener('click',e=>{const b=e.target.closest('[data-mesa]'); if(!b) return; mesaSel=mesaSel===b.dataset.mesa?null:b.dataset.mesa; pintarArmar();});
-$('#extras').addEventListener('click',e=>{
-  const m=e.target.closest('[data-xp]'), l=e.target.closest('[data-xm]');
-  if(m){const id=m.dataset.xp,p=porId[id]; ext[id]=(ext[id]||0)+1; if(p.min&&ext[id]<p.min) ext[id]=p.min;}
-  if(l){const id=l.dataset.xm,p=porId[id]; ext[id]=Math.max(0,(ext[id]||0)-1); if(p.min&&ext[id]<p.min) ext[id]=0;}
-  pintarArmar();
-});
-function pintarArmar(){
-  $$('[data-mesa]').forEach(b=>b.classList.toggle('sel',b.dataset.mesa===mesaSel));
-  let tot=0; const partes=[];
-  if(mesaSel){tot+=porId[mesaSel].p; partes.push(corto(porId[mesaSel].n));}
-  EXTRAS.forEach(id=>{const q=ext[id]||0; $('#xo-'+id).textContent=q; if(q){tot+=porId[id].p*q; partes.push(q+' × '+corto(porId[id].n));}});
-  const el=$('#armar-total'); el.textContent=plata(tot); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
-  const n=(mesaSel?1:0)+EXTRAS.filter(id=>ext[id]).length;
-  $('#armar-det').textContent=partes.length?partes.join(' + ')+(n>=2?' · ✓ envío bonificado':' · sumá 1 más y el envío va por nosotros'):'Elegí una mesa para empezar';
-}
-$('#armar-agregar').onclick=()=>{
-  if(!mesaSel&&!EXTRAS.some(id=>ext[id])){ toast('👆 Primero elegí una mesa'); $('#mesas').scrollIntoView({behavior:'smooth',block:'center'}); return; }
-  const antes=productosCuenta();
-  if(mesaSel) meter(mesaSel,defOp(mesaSel),1);
-  EXTRAS.forEach(id=>{ if(ext[id]) meter(id,defOp(id),ext[id]); });
-  avisar(antes,porId[mesaSel||EXTRAS.find(id=>ext[id])].imgs[0][0],'🍽️ ¡Tu mesa está en el carrito!');
-  abrirHoja('#carro');
-};
 
 /* ficha */
 let fichaOp={}, fichaQ=1, fichaId=null;
@@ -955,7 +941,7 @@ function pintar(){
   $('#carro-bar').classList.toggle('on',u>0); $('#wa-flota').classList.toggle('fuera',u>0);
   $('#bar-total').textContent=plata(subtotal());
   $('#bar-msg').textContent=n>=2?'✓ '+(zona==='metro'?'Envío gratis':'50% off envío')+' · '+u+(u===1?' unidad':' unidades'):'Sumá 1 más → envío '+(zona==='metro'?'gratis':'50% off');
-  pintarGrilla(); pintarCombos(); pintarRegalos();
+  pintarGrilla(); pintarCombos();
   if($('#carro').classList.contains('on')) pintarCarro();
 }
 
@@ -971,26 +957,6 @@ if($('#luces'))$('#luces').innerHTML='<svg width="100%" height="20" preserveAspe
 const frases=['🔥 <b>Ofertas de enero</b> en todos los muebles','🚚 Llevando 2: <b>envío gratis</b> en Montevideo y metro','💳 Hasta <b>12 cuotas</b> con Mercado Pago','🔨 Muebles de <b>hierro y madera</b>','🎁 <b>50% off</b> en el envío al interior'];
 $('#cinta').innerHTML=[...frases,...frases].map(f=>`<span>${f}</span>`).join('');
 
-/* quiz */
-const PREG=[
- {q:'¿Para qué lugar de la casa?',k:'c',ops:[['🍽️','Comedor y cocina','comedor'],['🛋️','Living','living'],['🔥','Patio y barbacoa','patio'],['📚','Orden y oficina','orden']]},
- {q:'¿Cuánto querés invertir?',k:'b',ops:[['🎁','Hasta $3.500',[0,3500]],['💛','$3.500 a $8.000',[3500,8000]],['🌟','Más de $8.000',[8000,1e9]],['🤷','Me da igual',[0,1e9]]]}
-];
-let resp={};
-function quiz(paso){
-  const t=$('#quiz'), prog=`<div class="q-prog">${[0,1,2].map(i=>`<i class="${i<=paso?'on':''}"></i>`).join('')}</div>`;
-  if(paso<PREG.length){
-    const pr=PREG[paso];
-    t.innerHTML=prog+`<div class="q-preg">${pr.q}</div><div class="q-ops">${pr.ops.map((o,i)=>`<button class="q-op" data-qi="${i}"><span class="e">${o[0]}</span>${o[1]}</button>`).join('')}</div>`;
-    t.querySelectorAll('[data-qi]').forEach(b=>b.onclick=()=>{resp[pr.k]=pr.ops[b.dataset.qi][2]; quiz(paso+1);});
-  } else {
-    const enC=p=>p.c===resp.c||(resp.c==='orden'&&p.c==='oficina');
-    let r=P.filter(p=>enC(p)&&p.p>=resp.b[0]&&p.p<=resp.b[1]); if(!r.length) r=P.filter(enC);
-    t.innerHTML=prog+`<div class="q-preg">✨ Estos son para vos</div><div class="q-res">${r.slice(0,3).map(p=>`<div class="q-item"><img src="${p.imgs[0][0]}" alt=""><div><b>${corto(p.n)}</b>${plata(p.p)}</div><button class="mini" data-add="${p.id}">+ Agregar</button></div>`).join('')}</div><button class="btn btn-borde" id="q-otra" style="margin-top:14px;padding:10px 16px;font-size:14px">↺ Probar de nuevo</button>`;
-    $('#q-otra').onclick=()=>{resp={};quiz(0)};
-  }
-}
-quiz(0);
 
 /* cuenta regresiva al fin de las ofertas de enero (hora de Uruguay) */
 const META=new Date('2027-02-01T00:00:00-03:00').getTime();
@@ -1031,39 +997,58 @@ $('#capa3').style.backgroundImage=svgURL('<svg xmlns="http://www.w3.org/2000/svg
 const CIUDADES=['Montevideo','Canelones','Maldonado','Punta del Este','Colonia','Rocha','San José','Florida','Durazno','Paysandú','Salto','Rivera','Tacuarembó','Minas'];
 const cart=CIUDADES.map(c=>`<span><b>📍 ${c}</b><i></i></span>`).join('');
 $('#carteles').innerHTML=cart+cart;
-$('#camion').insertAdjacentHTML('beforeend',`<svg viewBox="0 0 230 116" aria-hidden="true">
- <ellipse cx="112" cy="110" rx="108" ry="5" fill="rgba(0,0,0,.22)"/>
+/* camioncito: igual al real (blanco, jaula, teléfono y QR en la puerta) */
+const rejas=[10,50,90,130,170].map(x=>`<rect x="${x}" y="4" width="4.5" height="58" rx="1.5" fill="#fbfbf9" stroke="#d9d9d4" stroke-width=".8"/>`).join('')+[4,19,34,49].map(y=>`<rect x="8" y="${y}" width="180" height="4.5" rx="1.5" fill="#fbfbf9" stroke="#d9d9d4" stroke-width=".8"/>`).join('')+`<rect x="183" y="4" width="5" height="58" rx="1.5" fill="#fbfbf9" stroke="#d9d9d4" stroke-width=".8"/>`;
+const franja=[0,1,2,3,4,5,6,7].map(k=>`<rect x="${10+k*23}" y="96" width="12" height="4" fill="#d8262b"/>`).join('');
+let qr='';for(let y=0;y<7;y++)for(let x=0;x<7;x++){const borde=(x<2&&y<2)||(x>4&&y<2)||(x<2&&y>4);if(borde||((x*3+y*5)%4===0))qr+=`<rect x="${253+x*2}" y="${83+y*2}" width="2" height="2" fill="#1c1a17"/>`}
+$('#camion').insertAdjacentHTML('beforeend',`<svg viewBox="0 0 300 130" aria-hidden="true">
+ <ellipse cx="150" cy="124" rx="142" ry="5" fill="rgba(0,0,0,.2)"/>
  <g class="cuerpo-c">
-  <rect x="2" y="4" width="146" height="76" rx="8" fill="#211d1a"/>
-  <rect x="2" y="4" width="146" height="76" rx="8" fill="none" stroke="#e8681c" stroke-width="2"/>
-  <rect x="14" y="24" width="28" height="28" rx="7" fill="#e8681c"/><text x="28" y="45" font-family="Archivo,Arial" font-weight="900" font-size="20" fill="#fff" text-anchor="middle">R</text>
-  <text x="50" y="38" font-family="Archivo,Arial" font-weight="900" font-size="15" fill="#fff">RUSTIKA</text>
-  <text x="50" y="53" font-family="Archivo,Arial" font-weight="900" font-size="15" fill="#e8681c">HOGAR</text>
-  <text x="14" y="70" font-family="Inter,Arial" font-weight="700" font-size="9" fill="#cfc5b8">Envíos a todo Uruguay</text>
-  <path d="M152 26h40c4 0 6 1 8 4l22 26c2 2 3 4 3 7v17h-73z" fill="#e8681c"/>
-  <path d="M160 33h30l18 22h-48z" fill="#cfeaf5"/><path d="M164 35h8l-6 18h-6z" fill="#fff" opacity=".5"/>
-  <rect x="152" y="58" width="73" height="3" fill="#b94d0f"/>
-  <rect x="160" y="64" width="14" height="3" rx="1.5" fill="#b94d0f"/>
-  <rect class="foco" x="219" y="64" width="7" height="8" rx="2" fill="#ffd27a"/>
-  <path d="M226 64 290 52v32l-64-12z" fill="rgba(255,226,150,.28)" class="foco"/>
-  <rect x="0" y="78" width="228" height="9" rx="3" fill="#1c1a17"/>
+  <g id="carga"></g>
+  ${rejas}
+  <rect x="4" y="62" width="188" height="36" rx="3" fill="#f6f6f3" stroke="#d4d4cf"/>
+  <text x="100" y="82" font-family="Archivo,Arial" font-weight="900" font-size="16" fill="#1c1a17" text-anchor="middle">095 787 602</text>
+  <text x="100" y="92" font-family="Inter,Arial" font-weight="700" font-size="6" fill="#3a342e" text-anchor="middle">Muebles de hierro y madera · rustikahogar.com</text>
+  ${franja}
+  <path d="M194 104V26q0-9 9-9h52q8 0 13 7l19 30q4 5 4 12v38z" fill="#f8f8f5" stroke="#d4d4cf"/>
+  <path d="M202 25h50q5 0 8 4l15 24h-73z" fill="#2c3b45"/><path d="M208 27h10l-8 24h-8z" fill="#fff" opacity=".25"/>
+  <path d="M199 58h84v44h-84z" fill="none" stroke="#dcdcd7"/>
+  <text x="241" y="70" font-family="Archivo,Arial" font-weight="900" font-size="10" fill="#1c1a17" text-anchor="middle">RUSTIKA</text>
+  <text x="241" y="80" font-family="Archivo,Arial" font-weight="900" font-size="10" fill="#e8681c" text-anchor="middle">HOGAR</text>
+  <rect x="251" y="81" width="18" height="18" fill="#fff" stroke="#cfcfca" stroke-width=".6"/>${qr}
+  <text x="226" y="92" font-family="Inter,Arial" font-weight="700" font-size="4.6" fill="#3a342e" text-anchor="middle">Escaneá y</text><text x="226" y="97" font-family="Inter,Arial" font-weight="700" font-size="4.6" fill="#3a342e" text-anchor="middle">escribinos</text>
+  <rect x="279" y="36" width="5" height="10" rx="2" fill="#cfcfca"/>
+  <rect class="foco" x="286" y="70" width="8" height="7" rx="2" fill="#ffd27a"/>
+  <path class="foco" d="M294 70 350 60v28l-56-11z" fill="rgba(255,226,150,.28)"/>
+  <rect x="190" y="102" width="106" height="6" rx="3" fill="#2a2622"/>
+  <rect x="2" y="98" width="192" height="6" rx="2" fill="#e6e6e2"/>
  </g>
- <g class="rueda"><circle cx="40" cy="92" r="16" fill="#1c1a17"/><circle cx="40" cy="92" r="8" fill="#cfc5b8"/><path d="M40 84v16M32 92h16M34.3 86.3l11.4 11.4M45.7 86.3 34.3 97.7" stroke="#6f675d" stroke-width="2"/></g>
- <g class="rueda"><circle cx="186" cy="92" r="16" fill="#1c1a17"/><circle cx="186" cy="92" r="8" fill="#cfc5b8"/><path d="M186 84v16M178 92h16M180.3 86.3l11.4 11.4M191.7 86.3 180.3 97.7" stroke="#6f675d" stroke-width="2"/></g>
+ <g class="rueda"><circle cx="66" cy="108" r="17" fill="#1c1a17"/><circle cx="66" cy="108" r="9" fill="#d6d6d2"/><circle cx="66" cy="108" r="3" fill="#8a8a85"/><path d="M66 100v16M58 108h16" stroke="#8a8a85" stroke-width="1.6"/></g>
+ <g class="rueda"><circle cx="248" cy="108" r="17" fill="#1c1a17"/><circle cx="248" cy="108" r="9" fill="#d6d6d2"/><circle cx="248" cy="108" r="3" fill="#8a8a85"/><path d="M248 100v16M240 108h16" stroke="#8a8a85" stroke-width="1.6"/></g>
 </svg>`);
 function ajustarCarteles(){const t=$('#carteles'); t.style.animationDuration=(t.scrollWidth/2/57)+'s';}
 ajustarCarteles(); document.fonts&&document.fonts.ready.then(ajustarCarteles);
-$('#escena').addEventListener('click',()=>{
-  const c=$('#camion'); if(c.classList.contains('sale')) return; c.classList.add('sale');
-  toast('🚚 ¡Bip bip! Llegamos a los 19 departamentos');
-  c.addEventListener('animationend',function fin(e){ if(e.animationName!=='sale') return; c.removeEventListener('animationend',fin); c.classList.remove('sale'); });
+/* camioncito interactivo: bocina, cargar muebles y elegir a dónde va */
+let ctxA=null;
+function bocina(){try{ctxA=ctxA||new (window.AudioContext||window.webkitAudioContext)();const t=ctxA.currentTime;[0,.22].forEach(d=>{const o=ctxA.createOscillator(),g=ctxA.createGain();o.type='square';o.frequency.value=420;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.07,t+d+.02);g.gain.linearRampToValueAtTime(0,t+d+.17);o.connect(g).connect(ctxA.destination);o.start(t+d);o.stop(t+d+.18)})}catch(e){} if(navigator.vibrate)navigator.vibrate([40,60,40]);}
+function globo(t){const g=$('#globo');g.textContent=t;g.classList.remove('on');void g.offsetWidth;g.classList.add('on');}
+$('#camion').addEventListener('click',e=>{e.stopPropagation();bocina();globo('¡Bip bip! 👋');const c=$('#camion');c.classList.remove('salto');void c.offsetWidth;c.classList.add('salto');});
+const cargados=[];
+$('#cargar').addEventListener('click',e=>{const b=e.target.closest('[data-em]');if(!b)return;
+ if(cargados.length>=4)cargados.shift(); cargados.push(b.dataset.em);
+ $('#carga-h').innerHTML=cargados.map(em=>`<span class="cae">${em}</span>`).join('');
+ b.classList.remove('pum');void b.offsetWidth;b.classList.add('pum');
+ globo(b.dataset.n+' arriba ✅'); $('#n-carga').textContent=cargados.length;});
+const DEPTOS=['Montevideo','Canelones','San José','Maldonado','Colonia','Rocha','Florida','Lavalleja','Flores','Durazno','Soriano','Río Negro','Paysandú','Salto','Artigas','Rivera','Tacuarembó','Cerro Largo','Treinta y Tres'];
+$('#depto').innerHTML='<option value="">📍 Elegí tu departamento</option>'+DEPTOS.map(d=>`<option>${d}</option>`).join('');
+$('#arrancar').addEventListener('click',()=>{const d=$('#depto').value;
+ if(!d){globo('Elegí a dónde vamos 👇');$('#depto').focus();return}
+ const c=$('#camion'); if(c.classList.contains('sale')) return; bocina(); c.classList.add('sale'); globo('¡Vamos a '+d+'! 🚚');
+ c.addEventListener('animationend',function fin(e){ if(e.animationName!=='sale') return; c.removeEventListener('animationend',fin); c.classList.remove('sale');
+  const metro=d==='Montevideo', cerca=d==='Canelones'||d==='San José';
+  $('#llegada').innerHTML=`<b>📦 ¡Llegamos a ${d}!</b><span>${metro?'Llevando 2 muebles, el envío es <b>gratis</b>.':cerca?'En zona metro, llevando 2 muebles, el envío es <b>gratis</b>. Si no, <b>50% off</b> en el envío.':'Llevando 2 muebles, tenés <b>50% off</b> en el envío.'}${cargados.length?' Ya cargaste '+cargados.length+(cargados.length===1?' mueble':' muebles')+' 😉':''}</span><a class="btn btn-nar" href="#tienda">Elegir mis muebles →</a>`;
+  $('#llegada').classList.add('on'); globo('¡Llegamos! 🏠'); });
 });
-/* galería en movimiento */
-const conFoto=P.filter(p=>p.imgs.length);
-const fila=(l)=>{const h=l.map(p=>`<button data-ver="${p.id}"><img src="${p.imgs[p.imgs.length>1?1:0][0]}" alt="${esc(p.imgs[0][1])}" loading="lazy"><span>${corto(p.n)}</span></button>`).join(''); return h+h;};
-$('#gal1').innerHTML=fila(conFoto.filter((_,i)=>i%2===0));
-$('#gal2').innerHTML=fila(conFoto.filter((_,i)=>i%2===1));
-
 /* clientes: mensajes reales */
 const CLI=[
  {n:'Meliza',d:'Barra desayunadora',f:['clientes/chat-6.webp'],m:'clientes/mini-6.webp',q:'Muy lindo trabajo. Volveré a comprar.',p:'p8'},
@@ -1129,6 +1114,23 @@ if(!quieto&&'IntersectionObserver' in window){
 } else { $$('[data-cuenta]').forEach(n=>n.textContent=n.dataset.cuenta); $('#escena').classList.add('vis'); $('#tl').classList.add('vis'); }
 
 pintar();
+
+/* menú de secciones: marca dónde estás y se ajusta al alto del encabezado */
+(()=>{const hdr=$('header.top'), herr=$('.herr');
+ const ajustar=()=>{const h=hdr.offsetHeight; if(herr) herr.style.top=h+'px'; $$('section').forEach(x=>x.style.scrollMarginTop=(h+6)+'px');};
+ ajustar(); addEventListener('resize',ajustar);
+ const links=$$('#secs a'); const vis=new Map();
+ const io=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target.id,e.intersectionRatio));
+  let best=null,br=0; vis.forEach((r,id)=>{if(r>br){br=r;best=id}});
+  links.forEach(a=>{const on=a.dataset.s===best; if(on&&!a.classList.contains('on')) a.parentNode.scrollTo({left:a.offsetLeft-40,behavior:'smooth'}); a.classList.toggle('on',on)});
+ },{threshold:[0,.15,.3,.5,.7],rootMargin:'-120px 0px -35% 0px'});
+ links.forEach(a=>{const sec=document.getElementById(a.dataset.s); sec&&io.observe(sec)});
+})();
+/* onda al tocar cualquier botón */
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.filtro,.secs a,.cargar button');if(!b)return;
+ const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),o=document.createElement('span');o.className='onda-t';
+ o.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+ if(getComputedStyle(b).position==='static')b.style.position='relative';b.style.overflow='hidden';b.appendChild(o);setTimeout(()=>o.parentNode&&o.parentNode.removeChild(o),600);});
 })();
 </script>
 </body>
